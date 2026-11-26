@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Work Manager</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2f5bea"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#1b2330;--mu:#6b7686;--pr:#2f5bea;--bd:#e1e6ee;--ok:#1f9d55;--wn:#d98a00;--er:#d64545}
+[data-theme=dark]{--bg:#0f141c;--card:#18202c;--tx:#e8edf5;--mu:#93a0b3;--pr:#6f93ff;--bd:#27313f}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 'Mukta','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+header h1{font-size:18px;margin:0 0 8px}
+input,select,textarea,button{font:inherit;color:var(--tx)}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);margin-top:4px}
+main{padding:12px;max-width:720px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{text-align:center}.stat b{display:block;font-size:26px;color:var(--pr)}.stat span{color:var(--mu);font-size:13px}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:600;min-height:44px}
+.btn.g{background:transparent;color:var(--pr);border:1px solid var(--pr)}.btn.d{background:var(--er)}.btn.s{padding:7px 10px;min-height:36px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.mu{color:var(--mu);font-size:13px}h2{font-size:18px;margin:14px 0 8px}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--bd)}
+.Running{color:var(--pr)}.Completed{color:var(--ok)}.Pending{color:var(--wn)}.OnHold{color:var(--mu)}.High{color:var(--er)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;border:0;padding:10px 2px;font-size:12px;color:var(--mu)}nav button.on{color:var(--pr);font-weight:700}
+nav i{display:block;font-style:normal;font-size:20px}
+#m{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:20}
+#m>div{background:var(--card);width:100%;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+label{display:block;margin-top:10px;font-size:14px;color:var(--mu)}
+.done{text-decoration:line-through;color:var(--mu)}
+
+header{background:linear-gradient(135deg,#2f5bea,#7a4cf0);color:#fff;border:0}
+header .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+header h1{margin:0;font-size:19px}
+.tg{display:flex;gap:6px}.tg button{background:#ffffff2e;border:0;color:#fff;border-radius:12px;min-width:44px;height:40px;font-weight:700;font-size:15px}
+header input{background:#ffffff33;border:0;color:#fff;margin:0}header input::placeholder{color:#ffffffd0}
+.card{box-shadow:0 2px 8px #0000000f}.stat{padding:14px}.stat em{font-style:normal;font-size:22px;display:block}
+.seg{display:flex;border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:6px}.seg button{flex:1;padding:12px;border:0;background:var(--bg);font-weight:600}.seg button.on{background:var(--pr);color:#fff}
+nav button.on i{transform:scale(1.18)}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden;margin-top:10px}.bar div{height:100%;width:0;background:var(--pr);transition:width .2s}
+.ck{display:flex;gap:10px;align-items:center;margin:0;padding:8px 0;border-bottom:1px solid var(--bd);color:var(--tx);font-size:15px}.ck input{width:22px;height:22px;margin:0;flex:none}
+</style></head><body>
+<header><div class="top"><h1>🗂️ My Work Manager</h1><div class="tg"><button id="bt" data-a="tglTheme"></button><button id="bl" data-a="tglLang"></button><button data-a="nav" data-id="more">⚙️</button></div></div><input id="q" type="search"></header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div id="m"><div id="mb"></div></div>
+<input id="fp" type="file" multiple hidden><input id="sf" type="file" accept="image/*" capture="environment" hidden><input id="sg" type="file" accept="image/*" multiple hidden><input id="ip" type="file" accept="image/*" multiple hidden>
+<script>
+const T={en:{home:'Home',acc:'Mail',proj:'Projects',files:'Files',work:'Work',more:'More',search:'Search everything…',accs:'Email accounts',projs:'Projects',pend:'Pending',run:'Running',comp:'Completed',hold:'On Hold',tasks:'Pending tasks',nf:'Files',recent:'Recent activity',backup:'Backup',never:'No backup yet',stor:'Storage',add:'＋ Add',edit:'Edit',del:'Delete',save:'Save',cancel:'Cancel',name:'Name',email:'Email address',note:'Note',desc:'Description',start:'Start date',dead:'Deadline',pri:'Priority',status:'Status',account:'Email account',project:'Project',none:'— none —',title:'Title',due:'Due date',body:'Text',notes:'Notes',addf:'＋ Add files',folder:'Folder',sort:'Sort',date:'Date',size:'Size',type:'Type',all:'All',fav:'Favorites',bin:'Recycle bin',restore:'Restore',purge:'Delete forever',copy:'Copy',open:'Open',arch:'Archive',confirm:'Are you sure?',confirmP:'Delete permanently? This cannot be undone.',exp:'Export JSON backup',imp:'Import JSON backup',lang:'Language',theme:'Dark / Light theme',res:'Search results',empty:'Nothing here yet',dup:'Duplicate',impok:'Backup restored',imperr:'Invalid backup file',impw:'This replaces ALL current data. Continue?',pwn:'Gmail passwords are never stored. Data stays in this browser (IndexedDB). Do not clear Chrome site data. Backup JSON contains records only, not file contents.',nxt:'Not in this version yet: ZIP, PDF tools, PIN lock/Private Vault, Google Drive sync, QR, expenses, assistant.',ren:'Name',all2:'All status',inc:'Include archived',unarch:'Unarchive'},
+mr:{home:'मुख्य',acc:'मेल',proj:'प्रोजेक्ट्स',files:'फाइल्स',work:'कामे',more:'अधिक',search:'सर्वत्र शोधा…',accs:'ईमेल अकाउंट्स',projs:'प्रोजेक्ट्स',pend:'प्रलंबित',run:'सुरू',comp:'पूर्ण',hold:'थांबवलेले',tasks:'प्रलंबित कामे',nf:'फाइल्स',recent:'अलीकडील नोंदी',backup:'बॅकअप',never:'अजून बॅकअप नाही',stor:'स्टोरेज',add:'＋ जोडा',edit:'बदला',del:'हटवा',save:'सेव्ह',cancel:'रद्द',name:'नाव',email:'ईमेल पत्ता',note:'टीप',desc:'वर्णन',start:'सुरुवात तारीख',dead:'अंतिम तारीख',pri:'प्राधान्य',status:'स्थिती',account:'ईमेल अकाउंट',project:'प्रोजेक्ट',none:'— नाही —',title:'शीर्षक',due:'देय तारीख',body:'मजकूर',notes:'नोट्स',addf:'＋ फाइल्स जोडा',folder:'फोल्डर',sort:'क्रमवारी',date:'तारीख',size:'आकार',type:'प्रकार',all:'सर्व',fav:'आवडते',bin:'रिसायकल बिन',restore:'परत आणा',purge:'कायमचे हटवा',copy:'कॉपी',open:'उघडा',arch:'आर्काइव्ह',confirm:'खात्री आहे का?',confirmP:'कायमचे हटवायचे? हे परत मिळणार नाही.',exp:'JSON बॅकअप एक्स्पोर्ट',imp:'JSON बॅकअप इंपोर्ट',lang:'भाषा',theme:'डार्क / लाइट थीम',res:'शोध निकाल',empty:'अजून काही नाही',dup:'डुप्लिकेट',impok:'बॅकअप परत आणला',imperr:'चुकीची बॅकअप फाइल',impw:'हे सध्याचा सर्व डेटा बदलेल. पुढे जायचे?',pwn:'Gmail पासवर्ड कधीही साठवले जात नाहीत. डेटा याच ब्राउझरमध्ये (IndexedDB) राहतो. Chrome चा साइट डेटा Clear करू नका. बॅकअप JSON मध्ये फक्त नोंदी असतात, फाइल्सचा आशय नाही.',nxt:'या आवृत्तीत अजून नाही: ZIP, PDF टूल्स, PIN लॉक/प्रायव्हेट व्हॉल्ट, Google Drive सिंक, QR, खर्च, असिस्टंट.',ren:'नाव',all2:'सर्व स्थिती',inc:'आर्काइव्ह्ड दाखवा',unarch:'आर्काइव्ह रद्द'}};
+Object.assign(T.en,{zip:'ZIP',zmake:'Create ZIP',zname:'ZIP name',zsel:'Selected',zhint:'First add files in the Files tab.',zcreate:'Create ZIP',znone:'Select at least one file',zlist:'ZIP files',zprev:'Preview',zext:'Extract',zextok:'files extracted',zskip:'skipped',zerr:'ZIP error',zbad:'Not a valid ZIP file',zbig:'Selection is too large for phone memory (limit 500 MB)',zdone:'ZIP created',znopw:'Password-protected ZIP is NOT supported (no safe built-in encryption in the browser). Encrypted ZIPs cannot be extracted here.'});
+Object.assign(T.mr,{zip:'ZIP',zmake:'ZIP तयार करा',zname:'ZIP चे नाव',zsel:'निवडलेल्या',zhint:'आधी फाइल्स टॅबमध्ये फाइल्स जोडा.',zcreate:'ZIP तयार करा',znone:'किमान एक फाइल निवडा',zlist:'ZIP फाइल्स',zprev:'पाहा',zext:'Extract',zextok:'फाइल्स काढल्या',zskip:'वगळल्या',zerr:'ZIP त्रुटी',zbad:'ही वैध ZIP फाइल नाही',zbig:'निवड फोनच्या मेमरीसाठी खूप मोठी आहे (मर्यादा 500 MB)',zdone:'ZIP तयार झाली',znopw:'पासवर्ड-संरक्षित ZIP सध्या शक्य नाही (ब्राउझरमध्ये सुरक्षित एन्क्रिप्शन नाही). Encrypted ZIP येथे Extract होत नाहीत.'});
+const PROVS=['Gmail','Outlook / Hotmail','Yahoo','iCloud','Proton','Zoho','AOL','GMX','Rediffmail','Mail.com','Yandex','Other'];
+Object.assign(T.en,{prov:'Provider',img:'Image',rec:'Record voice',dict:'Dictate',stop:'Stop',copied:'Copied',export:'Export',expok:'Saved',experr:'Export error',micerr:'Microphone not available',nodict:'Dictation is not supported in this browser',dicterr:'Dictation error',exnote:'Voice clips are not included in exports (only counted). Excel shows images on the "Images" sheet. PDF text is drawn as page images (not selectable).'});
+Object.assign(T.mr,{prov:'प्रदाता',img:'चित्र',rec:'आवाज रेकॉर्ड',dict:'बोलून लिहा',stop:'थांबवा',copied:'कॉपी झाले',export:'एक्स्पोर्ट',expok:'सेव्ह झाले',experr:'एक्स्पोर्ट त्रुटी',micerr:'मायक्रोफोन उपलब्ध नाही',nodict:'हा ब्राउझर बोलून लिहिण्यास सपोर्ट करत नाही',dicterr:'बोलून लिहिण्यात त्रुटी',exnote:'व्हॉइस क्लिप्स एक्स्पोर्टमध्ये जात नाहीत (फक्त संख्या). Excel मध्ये चित्रे "Images" शीटवर दिसतात. PDF चा मजकूर पानाच्या चित्रासारखा असतो (निवडता येत नाही).'});
+Object.assign(T.en,{scan:'Scan',snap:'Capture',gallery:'Gallery',camerr:'Live camera not available. Use Capture (phone camera app) or Gallery.',crop:'Drag the 4 corners to the page edges',rotate:'Rotate',addpage:'Add page',retake:'Retake',fscan:'Scan (B&W)',fgray:'Grayscale',fenh:'Enhanced color',forig:'Original',spdf:'Save PDF',simg:'Save images',sname:'File name',pgs:'Pages',saved:'Saved',more:'More',scanq:'Discard scanned pages?',plus:'＋ Page'});
+Object.assign(T.mr,{scan:'स्कॅन',snap:'फोटो घ्या',gallery:'गॅलरी',camerr:'लाइव्ह कॅमेरा उपलब्ध नाही. "फोटो घ्या" (फोनचा कॅमेरा) किंवा गॅलरी वापरा.',crop:'पानाच्या कडांवर ४ कोपरे ओढा',rotate:'फिरवा',addpage:'पान जोडा',retake:'पुन्हा घ्या',fscan:'स्कॅन (B&W)',fgray:'ग्रे',fenh:'सुधारित रंग',forig:'मूळ',spdf:'PDF सेव्ह',simg:'चित्रे सेव्ह',sname:'फाइलचे नाव',pgs:'पाने',saved:'सेव्ह झाले',more:'अधिक',scanq:'स्कॅन केलेली पाने टाकून द्यायची?',plus:'＋ पान'});
+Object.assign(T.en,{auto:'Auto detect',full:'Full page',autoyes:'Edges detected — adjust if needed',autono:'Edges not found — drag the corners',dupmail:'This email is already added'});
+Object.assign(T.mr,{auto:'ऑटो शोध',full:'पूर्ण पान',autoyes:'कडा सापडल्या — गरज असल्यास सुधारा',autono:'कडा सापडल्या नाहीत — कोपरे ओढा',dupmail:'हा ईमेल आधीच जोडलेला आहे'});
+const ST=['Pending','Running','Completed','OnHold'],PR=['High','Medium','Low'];
+const stl=s=>({Pending:'pend',Running:'run',Completed:'comp',OnHold:'hold'}[s]);
+let zsel=new Set(),zname='',zpj='',zac='',S,db,tab='home',fsort='date',ffil='all',pfil='all',showArch=false;
+const $=s=>document.querySelector(s),t=k=>T[S.set.lang][k]||k,uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n>1048576?(n/1048576).toFixed(1)+' MB':n>1024?(n/1024).toFixed(0)+' KB':n+' B';
+const dt=d=>new Date(d).toLocaleString();
+const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('mwm',1);q.onupgradeneeded=()=>{q.result.createObjectStore('kv');q.result.createObjectStore('blobs')};q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+const tx=(st,m,fn)=>new Promise((r,j)=>{const x=db.transaction(st,m),rq=fn(x.objectStore(st));x.oncomplete=()=>r(rq&&rq.result);x.onerror=()=>j(x.error);x.onabort=()=>j(x.error)});
+const save=()=>tx('kv','readwrite',s=>s.put(S,'state')).catch(e=>alert('Save error: '+e));
+const log=m=>{S.act.unshift({t:Date.now(),m});S.act=S.act.slice(0,200)};
+const accN=id=>(S.acc.find(a=>a.id==id)||{}).email||'';
+const prjN=id=>(S.prj.find(a=>a.id==id)||{}).name||'';
+const opts=(arr,none)=>(none?[['',t('none')]]:[]).concat(arr);
+const accO=()=>opts(S.acc.map(a=>[a.id,a.name+' ('+a.email+')']),1),prjO=()=>opts(S.prj.map(p=>[p.id,p.name]),1);
+
+function form(title,f,cb){
+ $('#mb').innerHTML=`<h2>${esc(title)}</h2><form id="fm">${f.map(x=>`<label>${t(x.l)}${x.ty=='select'?`<select name="${x.k}">${x.o.map(o=>`<option value="${esc(o[0])}" ${o[0]==x.v?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:x.ty=='textarea'?`<textarea name="${x.k}" rows="5">${esc(x.v)}</textarea>`:`<input name="${x.k}" type="${x.ty||'text'}" value="${esc(x.v)}" ${x.r?'required':''}>`}</label>`).join('')}<div class="row" style="margin-top:14px"><button class="btn">${t('save')}</button><button type="button" class="btn g" onclick="closeM()">${t('cancel')}</button></div></form>`;
+ $('#m').style.display='flex';
+ $('#fm').onsubmit=async e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));try{await cb(o)}catch(er){return}closeM();await save();render()};
+}
+const closeM=()=>$('#m').style.display='none';
+$('#m').onclick=e=>{if(e.target.id=='m'&&!D&&!SC)closeM()};
+const F=(k,l,v='',ty,o,r)=>({k,l,v,ty,o,r});
+
+function badge(s){return `<span class="tag ${s}">${t(stl(s))}</span>`}
+function head(h,btn){return `<div class="row sp"><h2>${h}</h2>${btn||''}</div>`}
+function matches(q,...v){return !q||v.join(' ').toLowerCase().includes(q)}
+
+function vHome(){
+ const q=$('#q').value.trim().toLowerCase();
+ if(q){const A=S.acc.filter(a=>matches(q,a.name,a.email,a.note)),P=S.prj.filter(p=>matches(q,p.name,p.desc)),Fi=S.fil.filter(f=>!f.del&&matches(q,f.name,f.folder)),N=S.notes.filter(n=>matches(q,n.title,n.body)),K=S.tasks.filter(k=>matches(q,k.title));
+  const li=(a,b)=>`<div class="card">${esc(a)}<div class="mu">${esc(b)}</div></div>`;
+  return `<h2>${t('res')}</h2>`+[...A.map(a=>li('📧 '+a.name,a.email)),...P.map(p=>li('📁 '+p.name,accN(p.acc))),...Fi.map(f=>li('📄 '+f.name,fmt(f.size))),...N.map(n=>li('📝 '+n.title,n.body.slice(0,60))),...K.map(k=>li('✔ '+k.title,k.due||''))].join('')||`<p class="mu">${t('empty')}</p>`}
+ const c=s=>S.prj.filter(p=>!p.arch&&p.status==s).length;
+ const pend=S.tasks.filter(k=>!k.done).length,nf=S.fil.filter(f=>!f.del).length;
+ return `<div class="grid">${[[S.acc.length,'accs'],[S.prj.filter(p=>!p.arch).length,'projs'],[c('Pending'),'pend'],[c('Running'),'run'],[c('Completed'),'comp'],[pend,'tasks'],[nf,'nf'],[c('OnHold'),'hold']].map((x,i)=>`<div class="card stat"><em>${['📧','📁','⏳','▶️','✅','📝','📄','⏸️'][i]}</em><b>${x[0]}</b><span>${t(x[1])}</span></div>`).join('')}</div>
+ <div class="card"><b>${t('backup')}</b><div class="mu">${S.lastBackup?dt(S.lastBackup):t('never')}</div><b style="display:block;margin-top:8px">${t('stor')}</b><div class="mu" id="sg">…</div></div>
+ <div class="row"><button class="btn s" data-a="addAcc">${t('acc')} ＋</button><button class="btn s" data-a="addProj">${t('proj')} ＋</button><button class="btn s" data-a="addTask">${t('tasks')} ＋</button><button class="btn s" data-a="addNote">${t('notes')} ＋</button><button class="btn s" data-a="scan">📷 ${t('scan')}</button></div>
+ <h2>${t('recent')}</h2>${S.act.slice(0,10).map(a=>`<div class="card">${esc(a.m)}<div class="mu">${dt(a.t)}</div></div>`).join('')||`<p class="mu">${t('empty')}</p>`}`;
+}
+function vAcc(){const q=$('#q').value.trim().toLowerCase();
+ return head(t('accs')+' ('+S.acc.length+')',`<button class="btn" data-a="addAcc">${t('add')}</button>`)+(S.acc.filter(a=>matches(q,a.name,a.email,a.note)).map(a=>`<div class="card"><div class="row sp"><b>${esc(a.name)}</b><span class="tag">${esc(a.prov||'Gmail')}</span></div><div class="mu">${esc(a.email)}</div><div class="mu">${t('projs')}: ${S.prj.filter(p=>p.acc==a.id).length} · ${t('nf')}: ${S.fil.filter(f=>f.acc==a.id&&!f.del).length}</div>${a.note?`<div>${esc(a.note)}</div>`:''}<div class="row" style="margin-top:8px"><button class="btn s g" data-a="editAcc" data-id="${a.id}">${t('edit')}</button><button class="btn s d" data-a="delAcc" data-id="${a.id}">${t('del')}</button></div></div>`).join('')||`<p class="mu">${t('empty')}</p>`)}
+function vProj(){const q=$('#q').value.trim().toLowerCase();
+ const L=S.prj.filter(p=>(showArch||!p.arch)&&(pfil=='all'||p.status==pfil)&&matches(q,p.name,p.desc,accN(p.acc)));
+ return head(t('projs'),`<button class="btn" data-a="addProj">${t('add')}</button>`)+`<div class="row"><select id="pf" style="flex:1"><option value="all">${t('all2')}</option>${ST.map(s=>`<option value="${s}" ${pfil==s?'selected':''}>${t(stl(s))}</option>`).join('')}</select><label class="row" style="margin:0"><input type="checkbox" id="pa" style="width:auto" ${showArch?'checked':''}> ${t('inc')}</label></div><br>`+
+ (L.map(p=>`<div class="card"><div class="row sp"><b>${esc(p.name)}</b>${badge(p.status)}</div><div class="mu">📧 ${esc(accN(p.acc))||'—'} · <span class="${p.pri}">${p.pri}</span> · ${t('dead')}: ${p.dead||'—'}</div><div>${esc(p.desc)}</div><div class="mu">${t('nf')}: ${S.fil.filter(f=>f.prj==p.id&&!f.del).length} · ${t('notes')}: ${S.notes.filter(n=>n.prj==p.id).length}</div><div class="row" style="margin-top:8px"><button class="btn s g" data-a="editProj" data-id="${p.id}">${t('edit')}</button><button class="btn s g" data-a="arcProj" data-id="${p.id}">${p.arch?t('unarch'):t('arch')}</button><button class="btn s d" data-a="delProj" data-id="${p.id}">${t('del')}</button></div></div>`).join('')||`<p class="mu">${t('empty')}</p>`)}
+function vFiles(){const q=$('#q').value.trim().toLowerCase();
+ const dup=new Set(),seen={};S.fil.filter(f=>!f.del).forEach(f=>{const k=f.name+f.size;if(seen[k]){dup.add(f.id);dup.add(seen[k])}else seen[k]=f.id});
+ let L=S.fil.filter(f=>ffil=='bin'?f.del:!f.del&&(ffil=='all'||(ffil=='fav'?f.fav:f.cat==ffil))&&matches(q,f.name,f.folder,prjN(f.prj)));
+ L.sort((a,b)=>fsort=='name'?a.name.localeCompare(b.name):fsort=='size'?b.size-a.size:fsort=='type'?a.cat.localeCompare(b.cat):b.date-a.date);
+ const fo=[['all',t('all')],['fav','⭐ '+t('fav')],['doc','Docs'],['img','Images'],['vid','Videos'],['zip','ZIP'],['pdf','PDF'],['bin','🗑 '+t('bin')]];
+ return head(t('files'),`<span class="row"><button class="btn s g" data-a="scan">📷 ${t('scan')}</button><button class="btn" data-a="addFile">${t('addf')}</button></span>`)+`<div class="row"><select id="ff" style="flex:1">${fo.map(o=>`<option value="${o[0]}" ${ffil==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><select id="fs" style="flex:1">${[['date',t('date')],['name',t('name')],['size',t('size')],['type',t('type')]].map(o=>`<option value="${o[0]}" ${fsort==o[0]?'selected':''}>${t('sort')}: ${o[1]}</option>`).join('')}</select></div><br>`+
+ (L.map(f=>`<div class="card"><div class="row sp"><b style="word-break:break-all">${f.fav?'⭐ ':''}${esc(f.name)}</b>${dup.has(f.id)&&!f.del?`<span class="tag Pending">${t('dup')}</span>`:''}</div><div class="mu">${fmt(f.size)} · ${f.cat} · ${dt(f.date)}</div><div class="mu">📁 ${esc(f.folder||'/')} ${f.prj?'· '+esc(prjN(f.prj)):''} ${f.acc?'· '+esc(accN(f.acc)):''}</div><div class="row" style="margin-top:8px">${f.del?`<button class="btn s" data-a="restF" data-id="${f.id}">${t('restore')}</button><button class="btn s d" data-a="purgeF" data-id="${f.id}">${t('purge')}</button>`:`<button class="btn s" data-a="openF" data-id="${f.id}">${t('open')}</button><button class="btn s g" data-a="favF" data-id="${f.id}">⭐</button><button class="btn s g" data-a="editF" data-id="${f.id}">${t('edit')}</button><button class="btn s g" data-a="copyF" data-id="${f.id}">${t('copy')}</button><button class="btn s d" data-a="delF" data-id="${f.id}">${t('del')}</button>`}</div></div>`).join('')||`<p class="mu">${t('empty')}</p>`)}
+function vMore(){return `<div class="card"><b>${t('lang')}</b><div class="seg"><button class="${S.set.lang=='mr'?'on':''}" data-a="setLang" data-id="mr">मराठी</button><button class="${S.set.lang=='en'?'on':''}" data-a="setLang" data-id="en">English</button></div><b style="display:block;margin-top:12px">${t('theme')}</b><div class="seg"><button class="${S.set.theme=='light'?'on':''}" data-a="setTheme" data-id="light">☀️ Light</button><button class="${S.set.theme=='dark'?'on':''}" data-a="setTheme" data-id="dark">🌙 Dark</button></div></div>
+<div class="card"><b>${t('backup')}</b><div class="mu">${S.lastBackup?dt(S.lastBackup):t('never')}</div><div class="row" style="margin-top:8px"><button class="btn" data-a="exp">${t('exp')}</button><button class="btn g" data-a="imp">${t('imp')}</button></div></div>
+<div class="card mu">${t('pwn')}</div><div class="card mu">${t('nxt')}</div>`}
+
+const CT=(()=>{const a=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;a[n]=c>>>0}return a})();
+const crc32=d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=CT[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+const norm=()=>{S=S||{};['acc','prj','fil','tasks','notes','act'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});S.set=Object.assign({lang:'mr',theme:'light'},S.set);S.lastBackup=S.lastBackup||0};
+const zprog=(f,x)=>{const b=$('#zb');if(b)b.style.width=Math.round(f*100)+'%';const e=$('#zt');if(e)e.textContent=x||''};
+const pipe=async(d,C)=>{const x=new C('deflate-raw'),w=x.writable.getWriter();w.write(d).catch(()=>{});w.close().catch(()=>{});return new Uint8Array(await new Response(x.readable).arrayBuffer())};
+async function makeZip(E,pg){const P=[],C=[],enc=new TextEncoder();let off=0;
+ for(let i=0;i<E.length;i++){const e=E[i],nm=enc.encode(e.name),d=e.data,crc=crc32(d);let m=0,cd=d;
+  if(typeof CompressionStream!='undefined'&&d.length>0){try{const r=await pipe(d,CompressionStream);if(r.length<d.length){m=8;cd=r}}catch(x){}}
+  const D=new Date(e.date||Date.now()),tm=(D.getHours()<<11)|(D.getMinutes()<<5)|(D.getSeconds()>>1),dd=((Math.max(D.getFullYear(),1980)-1980)<<9)|((D.getMonth()+1)<<5)|D.getDate();
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(8,m,true);h.setUint16(10,tm,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,cd.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x800,true);g.setUint16(10,m,true);g.setUint16(12,tm,true);g.setUint16(14,dd,true);g.setUint32(16,crc,true);g.setUint32(20,cd.length,true);g.setUint32(24,d.length,true);g.setUint16(28,nm.length,true);g.setUint32(42,off,true);
+  P.push(h,nm,cd);C.push(g,nm);off+=30+nm.length+cd.length;pg((i+1)/E.length,e.name)}
+ let cs=0;C.forEach(x=>cs+=x.byteLength);const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,E.length,true);z.setUint16(10,E.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+ return new Blob([...P,...C,z],{type:'application/zip'})}
+async function readZip(b){const u=new Uint8Array(await b.arrayBuffer()),v=new DataView(u.buffer);let p=u.length-22;while(p>=0&&v.getUint32(p,true)!=0x06054b50)p--;if(p<0)throw new Error(t('zbad'));
+ const n=v.getUint16(p+10,true);let o=v.getUint32(p+16,true);const E=[],dec=new TextDecoder();
+ for(let i=0;i<n;i++){if(o+46>u.length||v.getUint32(o,true)!=0x02014b50)throw new Error(t('zbad'));const fl=v.getUint16(o+8,true),nl=v.getUint16(o+28,true),el=v.getUint16(o+30,true),cl=v.getUint16(o+32,true);
+  const e={name:dec.decode(u.subarray(o+46,o+46+nl)),m:v.getUint16(o+10,true),crc:v.getUint32(o+16,true),cs:v.getUint32(o+20,true),us:v.getUint32(o+24,true),lo:v.getUint32(o+42,true),enc:!!(fl&1)};
+  if(e.cs==0xFFFFFFFF||e.us==0xFFFFFFFF)throw new Error('ZIP64 not supported');E.push(e);o+=46+nl+el+cl}
+ return{u,v,E}}
+async function ent(z,e){if(e.enc)throw new Error('encrypted');const o=e.lo,nl=z.v.getUint16(o+26,true),el=z.v.getUint16(o+28,true),s0=o+30+nl+el,raw=z.u.subarray(s0,s0+e.cs);let d;
+ if(e.m==0)d=raw;else if(e.m==8){if(typeof DecompressionStream=='undefined')throw new Error('Browser lacks DecompressionStream');d=await pipe(raw,DecompressionStream)}else throw new Error('method '+e.m);
+ if(crc32(d)!==e.crc)throw new Error('CRC mismatch');return d}
+const so=(L,v)=>L.map(o=>`<option value="${esc(o[0])}" ${o[0]==v?'selected':''}>${esc(o[1])}</option>`).join('');
+function vZip(){const L=S.fil.filter(f=>!f.del&&f.cat!='zip'),Z=S.fil.filter(f=>!f.del&&f.cat=='zip');
+ return `<h2>${t('zmake')}</h2><div class="card"><input id="zn" placeholder="${t('zname')}" value="${esc(zname)}"><div class="row" style="margin-top:8px"><select id="zpj" style="flex:1">${so(prjO(),zpj)}</select><select id="zac" style="flex:1">${so(accO(),zac)}</select></div>
+ <div class="row sp" style="margin:10px 0 4px"><b>${t('zsel')}: ${zsel.size}</b><button class="btn s g" data-a="zall">${t('all')}</button></div>
+ ${L.map(f=>`<label class="ck"><input type="checkbox" data-a="zs" data-id="${f.id}" ${zsel.has(f.id)?'checked':''}><span style="word-break:break-all">${esc(f.name)} <span class="mu">${fmt(f.size)}</span></span></label>`).join('')||`<p class="mu">${t('zhint')}</p>`}
+ <div class="bar"><div id="zb"></div></div><div class="mu" id="zt"></div>
+ <div class="row" style="margin-top:8px"><button class="btn" data-a="zmake">${t('zcreate')}</button><button class="btn g" data-a="addFile">${t('addf')}</button></div><div class="mu" style="margin-top:8px">${t('znopw')}</div></div>
+ <h2>${t('zlist')}</h2>`+(Z.map(f=>`<div class="card"><b style="word-break:break-all">🗜️ ${esc(f.name)}</b><div class="mu">${fmt(f.size)} · ${dt(f.date)}</div><div class="mu">${esc(prjN(f.prj))} ${esc(accN(f.acc))}</div><div class="row" style="margin-top:8px"><button class="btn s" data-a="zprev" data-id="${f.id}">${t('zprev')}</button><button class="btn s" data-a="zext" data-id="${f.id}">${t('zext')}</button><button class="btn s g" data-a="openF" data-id="${f.id}">${t('open')}</button><button class="btn s g" data-a="editF" data-id="${f.id}">${t('edit')}</button><button class="btn s d" data-a="delF" data-id="${f.id}">${t('del')}</button></div></div>`).join('')||`<p class="mu">${t('empty')}</p>`)}
+const xe=s=>String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',U=x=>new TextEncoder().encode(x);
+const NR='http://schemas.openxmlformats.org/officeDocument/2006/relationships',NA='http://schemas.openxmlformats.org/drawingml/2006/main';
+const REL=a=>XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+a.map(([i,ty,tg])=>`<Relationship Id="${i}" Type="${NR}/${ty}" Target="${tg}"/>`).join('')+'</Relationships>';
+const CTY=o=>XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/>'+o.map(([p,c])=>`<Override PartName="${p}" ContentType="application/vnd.openxmlformats-officedocument.${c}+xml"/>`).join('')+'</Types>';
+const jb=m=>Uint8Array.from(atob(m.d.split(',')[1]),c=>c.charCodeAt(0));
+const zipB=async(F,mime)=>{const b=await makeZip(F,()=>{});return new Blob([b],{type:mime})};
+const MIME={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation'};
+async function mkDocx(L){const F=[],R=[];let n=0,b='';const wp=(x,sz,bd)=>`<w:p><w:r><w:rPr>${bd?'<w:b/><w:bCs/>':''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xe(x)}</w:t></w:r></w:p>`;
+ for(const x of L){b+=wp(x.title,36,1);const meta=[x.prj,x.date?new Date(x.date).toLocaleString():''].filter(Boolean).join(' · ');if(meta)b+=wp(meta,20);String(x.body||'').split('\n').forEach(l=>b+=wp(l,24));
+  for(const m of x.imgs){n++;F.push({name:`word/media/i${n}.jpeg`,data:jb(m)});R.push(['rId'+n,'image',`media/i${n}.jpeg`]);const cx=Math.min(5486400,m.w*9525),cy=Math.round(cx*m.h/m.w);
+   b+=`<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Picture ${n}"/><a:graphic xmlns:a="${NA}"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="i${n}.jpeg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
+  b+=wp('',24)}
+ F.unshift({name:'[Content_Types].xml',data:U(CTY([['/word/document.xml','wordprocessingml.document.main']]))},{name:'_rels/.rels',data:U(REL([['rId1','officeDocument','word/document.xml']]))},{name:'word/_rels/document.xml.rels',data:U(REL(R))},{name:'word/document.xml',data:U(XH+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="${NR}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`)});
+ return zipB(F,MIME.docx)}
+async function mkXlsx(L){const F=[],cell=(c,r,v)=>`<c r="${c}${r}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`,H=['Title','Project','Date','Text','Images','Voice clips'];
+ let r1=`<row r="1">${H.map((h,i)=>cell('ABCDEF'[i],1,h)).join('')}</row>`;L.forEach((x,i)=>{const r=i+2;r1+=`<row r="${r}">${[x.title,x.prj,x.date?new Date(x.date).toLocaleString():'',x.body,String(x.imgs.length),String(x.aud)].map((v,k)=>cell('ABCDEF'[k],r,v)).join('')}</row>`});
+ let r2='',dr='',dre=[],row=0,n=0;
+ for(const x of L)for(const m of x.imgs){n++;F.push({name:`xl/media/i${n}.jpeg`,data:jb(m)});dre.push(['rId'+n,'image',`../media/i${n}.jpeg`]);const w=Math.min(480,m.w),h=Math.round(w*m.h/m.w);
+  r2+=`<row r="${row+1}">${cell('A',row+1,x.title)}</row>`;dr+=`<xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${row}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="${w*9525}" cy="${h*9525}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${n}" name="Picture ${n}"/><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="${NR}" r:embed="rId${n}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w*9525}" cy="${h*9525}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`;row+=Math.ceil(h/20)+2}
+ const SM='http://schemas.openxmlformats.org/spreadsheetml/2006/main',ov=[['/xl/workbook.xml','spreadsheetml.sheet.main'],['/xl/worksheets/sheet1.xml','spreadsheetml.worksheet'],['/xl/worksheets/sheet2.xml','spreadsheetml.worksheet']];if(n)ov.push(['/xl/drawings/drawing1.xml','drawing']);
+ F.unshift({name:'[Content_Types].xml',data:U(CTY(ov))},{name:'_rels/.rels',data:U(REL([['rId1','officeDocument','xl/workbook.xml']]))},{name:'xl/workbook.xml',data:U(XH+`<workbook xmlns="${SM}" xmlns:r="${NR}"><sheets><sheet name="Notes" sheetId="1" r:id="rId1"/><sheet name="Images" sheetId="2" r:id="rId2"/></sheets></workbook>`)},{name:'xl/_rels/workbook.xml.rels',data:U(REL([['rId1','worksheet','worksheets/sheet1.xml'],['rId2','worksheet','worksheets/sheet2.xml']]))},
+  {name:'xl/worksheets/sheet1.xml',data:U(XH+`<worksheet xmlns="${SM}"><cols><col min="1" max="3" width="24" customWidth="1"/><col min="4" max="4" width="70" customWidth="1"/></cols><sheetData>${r1}</sheetData></worksheet>`)},
+  {name:'xl/worksheets/sheet2.xml',data:U(XH+`<worksheet xmlns="${SM}" xmlns:r="${NR}"><cols><col min="1" max="1" width="30" customWidth="1"/></cols><sheetData>${r2}</sheetData>${n?'<drawing r:id="rId1"/>':''}</worksheet>`)});
+ if(n)F.push({name:'xl/worksheets/_rels/sheet2.xml.rels',data:U(REL([['rId1','drawing','../drawings/drawing1.xml']]))},{name:'xl/drawings/_rels/drawing1.xml.rels',data:U(REL(dre))},{name:'xl/drawings/drawing1.xml',data:U(XH+`<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="${NA}">${dr}</xdr:wsDr>`)});
+ return zipB(F,MIME.xlsx)}
+async function mkPptx(L){const SL=[],PN='xmlns:a="'+NA+'" xmlns:r="'+NR+'" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"',G='<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>';
+ const tb=(id,x,y,w,h,ps)=>`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="T${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square"><a:normAutofit/></a:bodyPr><a:lstStyle/>${ps}</p:txBody></p:sp>`;
+ const pa=(x,sz,b)=>`<a:p><a:r><a:rPr lang="mr-IN" sz="${sz}" b="${b?1:0}"/><a:t>${xe(x)}</a:t></a:r></a:p>`;
+ for(const x of L){const lines=String(x.body||'').split('\n'),ch=[];let cur=[],c=0;for(const l of lines){if(c>700&&cur.length){ch.push(cur);cur=[];c=0}cur.push(l);c+=l.length+40}ch.push(cur);
+  ch.forEach((cl,i)=>SL.push({sp:tb(2,457200,300000,11277600,900000,pa(x.title+(i?' ('+(i+1)+')':''),3200,1))+tb(3,457200,1300000,11277600,5200000,cl.map(l=>pa(l,2000)).join('')),im:null}));
+  x.imgs.forEach(m=>SL.push({sp:tb(2,457200,150000,11277600,600000,pa(x.title,2400,1)),im:m}))}
+ const F=[],N=SL.length,E=(i)=>`<p:sldId id="${256+i}" r:id="rId${i+2}"/>`;let mi=0;
+ SL.forEach((sl,i)=>{const R=[['rId1','slideLayout','../slideLayouts/slideLayout1.xml']];let pic='';if(sl.im){mi++;F.push({name:`ppt/media/i${mi}.jpeg`,data:jb(sl.im)});R.push(['rId2','image',`../media/i${mi}.jpeg`]);const mw=11277600,mh=5600000;let w=mw,h=w*sl.im.h/sl.im.w;if(h>mh){h=mh;w=h*sl.im.w/sl.im.h}w=Math.round(w);h=Math.round(h);const x0=Math.round((12192000-w)/2);
+   pic=`<p:pic><p:nvPicPr><p:cNvPr id="4" name="P"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${x0}" y="900000"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`}
+  F.push({name:`ppt/slides/slide${i+1}.xml`,data:U(XH+`<p:sld ${PN}><p:cSld><p:spTree>${G}${sl.sp}${pic}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`)},{name:`ppt/slides/_rels/slide${i+1}.xml.rels`,data:U(REL(R))})});
+ const rep3=x=>x+x+x,th=XH+`<a:theme xmlns:a="${NA}" name="T"><a:themeElements><a:clrScheme name="c"><a:dk1><a:srgbClr val="000000"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="1F2937"/></a:dk2><a:lt2><a:srgbClr val="F3F5F9"/></a:lt2>${[1,2,3,4,5,6].map(i=>`<a:accent${i}><a:srgbClr val="2F5BEA"/></a:accent${i}>`).join('')}<a:hlink><a:srgbClr val="0563C1"/></a:hlink><a:folHlink><a:srgbClr val="954F72"/></a:folHlink></a:clrScheme><a:fontScheme name="f"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="m"><a:fillStyleLst>${rep3('<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>')}</a:fillStyleLst><a:lnStyleLst>${rep3('<a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>')}</a:lnStyleLst><a:effectStyleLst>${rep3('<a:effectStyle><a:effectLst/></a:effectStyle>')}</a:effectStyleLst><a:bgFillStyleLst>${rep3('<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>')}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`;
+ const ov=[['/ppt/presentation.xml','presentationml.presentation.main'],['/ppt/slideMasters/slideMaster1.xml','presentationml.slideMaster'],['/ppt/slideLayouts/slideLayout1.xml','presentationml.slideLayout'],['/ppt/theme/theme1.xml','theme']];SL.forEach((_,i)=>ov.push([`/ppt/slides/slide${i+1}.xml`,'presentationml.slide']));
+ F.unshift({name:'[Content_Types].xml',data:U(CTY(ov))},{name:'_rels/.rels',data:U(REL([['rId1','officeDocument','ppt/presentation.xml']]))},
+  {name:'ppt/presentation.xml',data:U(XH+`<p:presentation ${PN}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${SL.map((_,i)=>E(i)).join('')}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`)},
+  {name:'ppt/_rels/presentation.xml.rels',data:U(REL([['rId1','slideMaster','slideMasters/slideMaster1.xml'],...SL.map((_,i)=>['rId'+(i+2),'slide',`slides/slide${i+1}.xml`]),['rId'+(N+2),'theme','theme/theme1.xml']]))},
+  {name:'ppt/slideMasters/slideMaster1.xml',data:U(XH+`<p:sldMaster ${PN}><p:cSld><p:spTree>${G}</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>`)},
+  {name:'ppt/slideMasters/_rels/slideMaster1.xml.rels',data:U(REL([['rId1','slideLayout','../slideLayouts/slideLayout1.xml'],['rId2','theme','../theme/theme1.xml']]))},
+  {name:'ppt/slideLayouts/slideLayout1.xml',data:U(XH+`<p:sldLayout ${PN} type="blank"><p:cSld name="Blank"><p:spTree>${G}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`)},
+  {name:'ppt/slideLayouts/_rels/slideLayout1.xml.rels',data:U(REL([['rId1','slideMaster','../slideMasters/slideMaster1.xml']]))},{name:'ppt/theme/theme1.xml',data:U(th)});
+ return zipB(F,MIME.pptx)}
+function pdfFrom(J){const parts=[],offs=[];let len=0;const add=x=>{const b=typeof x=='string'?U(x):x;parts.push(b);len+=b.length},ob=(n,f)=>{offs[n]=len;add(n+' 0 obj\n');f();add('\nendobj\n')};
+ add('%PDF-1.4\n');ob(1,()=>add('<</Type/Catalog/Pages 2 0 R>>'));ob(2,()=>add('<</Type/Pages/Kids['+J.map((_,i)=>(3+3*i)+' 0 R').join(' ')+']/Count '+J.length+'>>'));
+ J.forEach((j,i)=>{const pg=3+3*i,ph=(595*j.h/j.w).toFixed(2),ct=`q 595 0 0 ${ph} 0 0 cm /I0 Do Q`;ob(pg,()=>add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 ${ph}]/Resources<</XObject<</I0 ${pg+2} 0 R>>>>/Contents ${pg+1} 0 R>>`));ob(pg+1,()=>add(`<</Length ${ct.length}>>\nstream\n${ct}\nendstream`));ob(pg+2,()=>{add(`<</Type/XObject/Subtype/Image/Width ${j.w}/Height ${j.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.d.length}>>\nstream\n`);add(j.d);add('\nendstream')})});
+ const N=3+3*J.length,xo=len;add(`xref\n0 ${N}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${xo}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+async function mkPdf(L){const W=1240,H=1754,M=90,FN='"Mukta","Noto Sans Devanagari","Segoe UI",sans-serif',pgs=[];let cv,cx,y;
+ const np=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.textBaseline='top';y=M;pgs.push(cv)};
+ const wrap=(x,mw)=>{const o=[];for(const para of String(x).split('\n')){let ln='';for(const w of para.split(' ')){const tt=ln?ln+' '+w:w;if(cx.measureText(tt).width<=mw)ln=tt;else{if(ln)o.push(ln);ln=w;while(cx.measureText(ln).width>mw&&ln.length>1){let k=ln.length-1;while(k>1&&cx.measureText(ln.slice(0,k)).width>mw)k--;o.push(ln.slice(0,k));ln=ln.slice(k)}}}o.push(ln)}return o};
+ const tx=(x,px,b,col)=>{const f=(b?'700 ':'400 ')+px+'px '+FN,lh=Math.round(px*1.5);cx.font=f;for(const ln of wrap(x,W-2*M)){if(y+lh>H-M){np();cx.font=f}cx.fillStyle=col||'#111';cx.fillText(ln,M,y);y+=lh}};
+ np();for(const n of L){tx(n.title,46,1);tx([n.prj,n.date?new Date(n.date).toLocaleString():''].filter(Boolean).join(' · ')||' ',26,0,'#666');y+=10;if(n.body)tx(n.body,32);y+=10;
+  for(const m of n.imgs){const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=m.d});let w=W-2*M,h=w*m.h/m.w;if(h>900){h=900;w=h*m.w/m.h}if(y+h>H-M)np();cx.drawImage(im,M,y,w,h);y+=h+20}y+=40}
+ const J=[];for(const c of pgs){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));J.push({d:new Uint8Array(await b.arrayBuffer()),w:W,h:H})}return pdfFrom(J)}
+const toast=m=>{let e=$('#tt');if(!e){e=document.createElement('div');e.id='tt';e.style.cssText='position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:50';document.body.appendChild(e)}e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',1600)};
+async function copyTxt(x){try{await navigator.clipboard.writeText(x)}catch(e){const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(z){}a.remove()}toast('📋 '+t('copied'))}
+let D=null,recM=null,dict=null,EXL=[];
+const rd=()=>{if(D&&$('#nt')){D.title=$('#nt').value;D.body=$('#nb').value;D.prj=$('#np').value}};
+const noteList=ids=>S.notes.filter(n=>ids.includes(n.id)).map(n=>({title:n.title,body:n.body,prj:prjN(n.prj),date:n.date||0,imgs:n.imgs||[],aud:(n.aud||[]).length}));
+const draftList=()=>[{title:D.title||'Untitled',body:D.body,prj:prjN(D.prj),date:Date.now(),imgs:D.imgs,aud:D.aud.length}];
+const delBlob=i=>tx('blobs','readwrite',s=>s.delete(i));
+const stopMedia=()=>{if(recM){const m=recM;recM=null;m.onstop=()=>m._st.getTracks().forEach(z=>z.stop());try{m.stop()}catch(e){}}if(dict){const d=dict;dict=null;d.onend=null;try{d.stop()}catch(e){}}};
+const XB=[['pdf','PDF'],['docx','Word'],['xlsx','Excel'],['pptx','PowerPoint']].map(x=>`<button class="btn s" data-n="x:${x[0]}">${x[1]}</button>`).join('');
+async function openNote(id){const x=id?get(S.notes,id):{};D={id:id||'',title:x.title||'',body:x.body||'',prj:x.prj||'',imgs:[...(x.imgs||[])],aud:[...(x.aud||[])],orig:[...(x.aud||[])],urls:{}};
+ for(const a of D.aud){const b=await tx('blobs','readonly',s=>s.get(a));if(b)D.urls[a]=URL.createObjectURL(b)}showN()}
+function showN(){$('#mb').innerHTML=`<h2>📝 ${t('notes')}</h2><input id="nt" placeholder="${t('title')}" value="${esc(D.title)}"><textarea id="nb" rows="9" style="margin-top:8px" placeholder="${t('body')}">${esc(D.body)}</textarea>
+<div class="row" style="margin:10px 0"><button class="btn s g" data-n="img">📷 ${t('img')}</button><button class="btn s g" id="brec" data-n="rec">🎤 ${t('rec')}</button><button class="btn s g" id="bdic" data-n="dict">🗣 ${t('dict')}</button><button class="btn s g" data-n="copy">📋 ${t('copy')}</button></div>
+<div class="row">${D.imgs.map((m,i)=>`<div style="position:relative"><img src="${m.d}" style="height:80px;border-radius:8px"><button class="btn s d" style="position:absolute;top:0;right:0;padding:0 8px;min-height:26px" data-n="ri:${i}">✕</button></div>`).join('')}</div>
+${D.aud.map((a,i)=>`<div class="row" style="margin-top:8px"><audio controls src="${D.urls[a]||''}" style="flex:1;height:38px"></audio><button class="btn s d" data-n="ra:${i}">✕</button></div>`).join('')}
+<label>${t('project')}<select id="np">${so(prjO(),D.prj)}</select></label>
+<div class="row" style="margin-top:14px"><button class="btn" data-n="save">${t('save')}</button><button class="btn g" data-n="x">${t('cancel')}</button></div>
+<div class="row" style="margin-top:12px"><span class="mu">⬇ ${t('export')}:</span>${XB}</div><div class="mu" style="margin-top:6px">${t('exnote')}</div>`;$('#m').style.display='flex'}
+function chooser(ids){D=null;EXL=noteList(ids);$('#mb').innerHTML=`<h2>⬇ ${t('export')}</h2><div class="row">${XB}</div><p class="mu">${t('exnote')}</p><button class="btn g" onclick="closeM()">${t('cancel')}</button>`;$('#m').style.display='flex'}
+async function doExport(f){try{const L=D?draftList():EXL;if(!L.length)return alert(t('empty'));const bl0=f=='pdf'?await mkPdf(L):f=='docx'?await mkDocx(L):f=='xlsx'?await mkXlsx(L):await mkPptx(L);
+ const nm=(L.length==1?L[0].title.replace(/[\\/:*?"<>|]/g,'_').slice(0,40):'Notes')+'-'+new Date().toISOString().slice(0,10)+'.'+f,u=URL.createObjectURL(bl0),l=document.createElement('a');l.href=u;l.download=nm;l.click();setTimeout(()=>URL.revokeObjectURL(u),60000);
+ const id=uid();await tx('blobs','readwrite',s=>s.put(bl0,id));S.fil.push({id,name:nm,type:MIME[f],size:bl0.size,date:Date.now(),cat:f=='pdf'?'pdf':'doc',folder:'Exports',prj:'',acc:'',fav:false,del:false});log('Exported: '+nm);await save();if(!D)closeM();render();toast('✔ '+t('expok')+': '+nm)}catch(er){alert(t('experr')+': '+er.message)}}
+async function addImgs(files){for(const f of files){try{const bm=await createImageBitmap(f),sc=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);D.imgs.push({d:c.toDataURL('image/jpeg',.82),w:c.width,h:c.height})}catch(e){alert(f.name+': '+e.message)}}rd();showN()}
+$('#ip').onchange=async e=>{if(D)await addImgs([...e.target.files]);e.target.value=''};
+$('#mb').onclick=async e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n;if(k.startsWith('x:'))return doExport(k.slice(2));if(!D)return;rd();
+ if(k=='x'){stopMedia();for(const a of D.aud)if(!D.orig.includes(a))await delBlob(a);D=null;return closeM()}
+ if(k=='img')return $('#ip').click();
+ if(k=='copy')return copyTxt((D.title?D.title+'\n':'')+D.body);
+ if(k.startsWith('ri:')){D.imgs.splice(+k.slice(3),1);return showN()}
+ if(k.startsWith('ra:')){const a=D.aud.splice(+k.slice(3),1)[0];if(!D.orig.includes(a))await delBlob(a);return showN()}
+ if(k=='rec'){if(recM){recM.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[],mr=new MediaRecorder(st);mr._st=st;recM=mr;mr.ondataavailable=ev=>ch.push(ev.data);mr.onstop=async()=>{st.getTracks().forEach(z=>z.stop());recM=null;const bl=new Blob(ch,{type:mr.mimeType||'audio/webm'}),id=uid();await tx('blobs','readwrite',s=>s.put(bl,id));D.aud.push(id);D.urls[id]=URL.createObjectURL(bl);rd();showN()};mr.start();$('#brec').textContent='⏹ '+t('stop')}catch(er){alert(t('micerr')+': '+er.message)}return}
+ if(k=='dict'){if(dict){dict.stop();return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert(t('nodict'));const r=new SR();dict=r;r.lang=S.set.lang=='mr'?'mr-IN':'en-IN';r.continuous=true;r.interimResults=false;
+  r.onresult=ev=>{let x='';for(let i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal)x+=ev.results[i][0].transcript+' ';const ta=$('#nb');if(ta&&x)ta.value+=(ta.value&&!/\s$/.test(ta.value)?' ':'')+x};r.onerror=ev=>alert(t('dicterr')+': '+ev.error);r.onend=()=>{dict=null;const bb=$('#bdic');if(bb)bb.textContent='🗣 '+t('dict')};r.start();$('#bdic').textContent='⏹ '+t('stop');return}
+ if(k=='save'){if(!D.title.trim()&&!D.body.trim()&&!D.imgs.length&&!D.aud.length)return alert(t('empty'));stopMedia();const rec={title:D.title||'Untitled',body:D.body,prj:D.prj,imgs:D.imgs,aud:D.aud};
+  if(D.id)Object.assign(get(S.notes,D.id),rec);else S.notes.push({id:uid(),fav:false,date:Date.now(),...rec});for(const a of D.orig)if(!D.aud.includes(a))await delBlob(a);log('Note saved: '+rec.title);D=null;closeM();await save();render()}};
+function vWork(){const q=$('#q').value.trim().toLowerCase();
+ return head(t('tasks'),`<button class="btn" data-a="addTask">${t('add')}</button>`)+(S.tasks.filter(k=>matches(q,k.title,prjN(k.prj))).sort((a,b)=>a.done-b.done||(a.due||'9').localeCompare(b.due||'9')).map(k=>`<div class="card row sp"><label class="row" style="margin:0;flex:1;color:inherit"><input type="checkbox" style="width:22px;height:22px" data-a="togT" data-id="${k.id}" ${k.done?'checked':''}><span class="${k.done?'done':''}">${esc(k.title)}<div class="mu"><span class="${k.pri}">${k.pri}</span> · ${k.due&&!k.done&&k.due<new Date().toLocaleDateString('en-CA')?`<b style="color:var(--er)">${k.due} ⚠</b>`:(k.due||'—')} ${k.prj?'· '+esc(prjN(k.prj)):''}</div></span></label><button class="btn s d" data-a="delT" data-id="${k.id}">✕</button></div>`).join('')||`<p class="mu">${t('empty')}</p>`)+
+ head(t('notes'),`<span class="row"><button class="btn s g" data-a="expAll">⬇ ${t('export')}</button><button class="btn" data-a="addNote">${t('add')}</button></span>`)+(S.notes.filter(n=>matches(q,n.title,n.body)).sort((a,b)=>b.fav-a.fav).map(n=>`<div class="card"><b>${n.fav?'⭐ ':''}${esc(n.title)}</b><div class="mu">${esc(prjN(n.prj))} ${(n.imgs||[]).length?'🖼 '+n.imgs.length:''} ${(n.aud||[]).length?'🎤 '+n.aud.length:''}</div><div style="white-space:pre-wrap">${esc((n.body||'').slice(0,300))}</div>${(n.imgs||[]).slice(0,3).map(m=>`<img src="${m.d}" style="height:64px;border-radius:8px;margin:6px 6px 0 0">`).join('')}<div class="row" style="margin-top:8px"><button class="btn s" data-a="editNote" data-id="${n.id}">${t('edit')}</button><button class="btn s g" data-a="cpN" data-id="${n.id}">📋</button><button class="btn s g" data-a="favN" data-id="${n.id}">⭐</button><button class="btn s g" data-a="expN" data-id="${n.id}">⬇</button><button class="btn s d" data-a="delNote" data-id="${n.id}">${t('del')}</button></div></div>`).join('')||`<p class="mu">${t('empty')}</p>`)}
+let SC=null;
+const stopCam=()=>{if(SC&&SC.stream){SC.stream.getTracks().forEach(z=>z.stop());SC.stream=null}};
+function openScan(){SC={pages:[],img:null,q:null,filt:'scan',stream:null,queue:[]};scanCam()}
+async function scanCam(){stopCam();$('#mb').innerHTML=`<h2>📷 ${t('scan')}${SC.pages.length?' ('+SC.pages.length+')':''}</h2><video id="sv" playsinline autoplay muted style="width:100%;border-radius:12px;background:#000;max-height:60vh"></video><div class="row" style="margin-top:10px"><button class="btn" data-s="snap">📸 ${t('snap')}</button><button class="btn g" data-s="gal">🖼 ${t('gallery')}</button>${SC.pages.length?`<button class="btn g" data-s="pages">📄 ${SC.pages.length}</button>`:''}<button class="btn g" data-s="close">${t('cancel')}</button></div>`;$('#m').style.display='flex';
+ try{SC.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}}});$('#sv').srcObject=SC.stream}catch(e){const v=$('#sv');if(v)v.outerHTML=`<p class="mu">${t('camerr')}</p>`}}
+async function loadImg(f){try{const bm=await createImageBitmap(f);setImg(bm,bm.width,bm.height)}catch(e){alert(f.name+': '+e.message);scanCam()}}
+function findQuad(g,w,h){const n=w*h,hist=new Array(256).fill(0);for(let i=0;i<n;i++)hist[g[i]]++;
+ let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,mx=-1,th=128;for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>mx){mx=v;th=i}}
+ let best=null,bf=0;
+ for(const pol of [1,0]){const m=new Uint8Array(n);for(let i=0;i<n;i++)m[i]=(pol?g[i]>th:g[i]<=th)?1:0;
+  const lab=new Int32Array(n),st=new Int32Array(n);let bc=0,bl=0,L=0;
+  for(let s0=0;s0<n;s0++){if(!m[s0]||lab[s0])continue;L++;let sp=0,cnt=0;st[sp++]=s0;lab[s0]=L;while(sp){const p=st[--sp];cnt++;const x=p%w,y=(p-x)/w;if(x>0&&m[p-1]&&!lab[p-1]){lab[p-1]=L;st[sp++]=p-1}if(x<w-1&&m[p+1]&&!lab[p+1]){lab[p+1]=L;st[sp++]=p+1}if(y>0&&m[p-w]&&!lab[p-w]){lab[p-w]=L;st[sp++]=p-w}if(y<h-1&&m[p+w]&&!lab[p+w]){lab[p+w]=L;st[sp++]=p+w}}if(cnt>bc){bc=cnt;bl=L}}
+  if(bc<n*.12||bc>n*.93)continue;
+  let a=[0,0,1e9],b=[0,0,-1e9],c=[0,0,-1e9],d=[0,0,1e9];
+  for(let p=0;p<n;p++){if(lab[p]!==bl)continue;const x=p%w,y=(p-x)/w,sm=x+y,df=x-y;if(sm<a[2])a=[x,y,sm];if(sm>c[2])c=[x,y,sm];if(df>b[2])b=[x,y,df];if(df<d[2])d=[x,y,df]}
+  const q=[a,b,c,d].map(z=>[z[0],z[1]]);let ar=0;for(let i=0;i<4;i++){const u=q[i],v=q[(i+1)%4];ar+=u[0]*v[1]-v[0]*u[1]}ar=Math.abs(ar)/2;
+  if(ar<n*.15)continue;const fill=bc/ar;if(fill>.7&&fill>bf){bf=fill;best=q}}
+ return best}
+function autoQuad(img){try{const W=img.width,H=img.height,k=Math.min(1,320/Math.max(W,H)),w=Math.max(8,Math.round(W*k)),h=Math.max(8,Math.round(H*k)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');try{x.filter='blur(2px)'}catch(e){}x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0;i<w*h;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];const q=findQuad(g,w,h);return q&&q.map(a=>[Math.min(W-1,a[0]/k),Math.min(H-1,a[1]/k)])}catch(e){return null}}
+const fullQ=(c,m=.06)=>[[c.width*m,c.height*m],[c.width*(1-m),c.height*m],[c.width*(1-m),c.height*(1-m)],[c.width*m,c.height*(1-m)]];
+function setImg(src,w,h){const k=Math.min(1,1800/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);SC.img=c;const a=autoQuad(c);SC.q=a||fullQ(c);scanCrop();toast(a?t('autoyes'):t('autono'))}
+const nextQ=()=>{const f=SC.queue.shift();if(f)loadImg(f);else scanPages()};
+function drawCrop(){const c=$('#sc');if(!c)return;const x=c.getContext('2d'),W=c.width,q=SC.q;x.drawImage(SC.img,0,0);x.beginPath();q.forEach((a,i)=>i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));x.closePath();x.fillStyle='rgba(47,91,234,.18)';x.fill();x.lineWidth=Math.max(3,W/250);x.strokeStyle='#2f5bea';x.stroke();q.forEach(a=>{x.beginPath();x.arc(a[0],a[1],Math.max(14,W/45),0,7);x.fillStyle='#fff';x.fill();x.stroke()})}
+function scanCrop(){stopCam();$('#mb').innerHTML=`<h2>✂️ ${t('crop')}</h2><canvas id="sc" style="display:block;margin:auto;touch-action:none;border-radius:10px"></canvas><div class="row" style="margin:10px 0"><button class="btn s g" data-s="rot">⟳ ${t('rotate')}</button><button class="btn s g" data-s="auto">🎯 ${t('auto')}</button><button class="btn s g" data-s="full">⬜ ${t('full')}</button><select id="sfl" style="flex:1">${so([['scan',t('fscan')],['gray',t('fgray')],['enh',t('fenh')],['orig',t('forig')]],SC.filt)}</select></div><div class="row"><button class="btn" data-s="apply">✔ ${t('addpage')}</button><button class="btn g" data-s="retake">${t('retake')}</button></div>`;$('#m').style.display='flex';
+ const c=$('#sc');c.width=SC.img.width;c.height=SC.img.height;const k=Math.min(Math.min(innerWidth-32,700)/c.width,innerHeight*.55/c.height);c.style.width=Math.round(c.width*k)+'px';c.style.height=Math.round(c.height*k)+'px';drawCrop();
+ let dr=-1;const pt=e=>{const r=c.getBoundingClientRect();return[Math.max(0,Math.min(c.width,(e.clientX-r.left)*c.width/r.width)),Math.max(0,Math.min(c.height,(e.clientY-r.top)*c.height/r.height))]};
+ c.onpointerdown=e=>{const p=pt(e);let b=0,bd=1e9;SC.q.forEach((a,i)=>{const d=Math.hypot(a[0]-p[0],a[1]-p[1]);if(d<bd){bd=d;b=i}});if(bd<c.width/5){dr=b;c.setPointerCapture(e.pointerId);SC.q[b]=p;drawCrop()}};
+ c.onpointermove=e=>{if(dr>=0){SC.q[dr]=pt(e);drawCrop()}};c.onpointerup=c.onpointercancel=()=>{dr=-1}}
+function warp(img,q){const[tl,tr,br,bl]=q,d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let w=Math.max(d(tl,tr),d(bl,br)),h=Math.max(d(tl,bl),d(tr,br));const f=Math.min(1,1600/Math.max(w,h));w=Math.max(2,Math.round(w*f));h=Math.max(2,Math.round(h*f));
+ const SW=img.width,SH=img.height,S0=img.getContext('2d').getImageData(0,0,SW,SH).data,out=document.createElement('canvas');out.width=w;out.height=h;const ox=out.getContext('2d'),od=ox.createImageData(w,h),O=od.data;
+ for(let y=0;y<h;y++){const v=y/(h-1),lx=tl[0]+(bl[0]-tl[0])*v,ly=tl[1]+(bl[1]-tl[1])*v,rx=tr[0]+(br[0]-tr[0])*v,ry=tr[1]+(br[1]-tr[1])*v;
+  for(let x=0;x<w;x++){const u=x/(w-1),sx=lx+(rx-lx)*u,sy=ly+(ry-ly)*u,x0=Math.min(SW-2,Math.max(0,Math.floor(sx))),y0=Math.min(SH-2,Math.max(0,Math.floor(sy))),fx=Math.min(1,Math.max(0,sx-x0)),fy=Math.min(1,Math.max(0,sy-y0)),i=(y0*SW+x0)*4,j=i+SW*4,o=(y*w+x)*4;
+   for(let k=0;k<3;k++)O[o+k]=(S0[i+k]*(1-fx)+S0[i+4+k]*fx)*(1-fy)+(S0[j+k]*(1-fx)+S0[j+4+k]*fx)*fy;O[o+3]=255}}
+ ox.putImageData(od,0,0);return out}
+function filt(c,f){if(f=='orig')return c;const x=c.getContext('2d'),w=c.width,h=c.height,im=x.getImageData(0,0,w,h),d=im.data;
+ if(f=='enh'){for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)d[i+k]=Math.max(0,Math.min(255,(d[i+k]-120)*1.35+135))}
+ else{let bg=null;if(f=='scan'){const sm=document.createElement('canvas');sm.width=Math.max(1,w>>4);sm.height=Math.max(1,h>>4);sm.getContext('2d').drawImage(c,0,0,sm.width,sm.height);const b2=document.createElement('canvas');b2.width=w;b2.height=h;const bx=b2.getContext('2d');bx.imageSmoothingQuality='high';bx.drawImage(sm,0,0,w,h);bg=bx.getImageData(0,0,w,h).data}
+  for(let i=0;i<d.length;i+=4){let g=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(bg){const b=.299*bg[i]+.587*bg[i+1]+.114*bg[i+2]+1;g=Math.min(255,g/b*247);g=g>205?255:Math.max(0,(g-60)*1.45)}d[i]=d[i+1]=d[i+2]=g}}
+ x.putImageData(im,0,0);return c}
+function scanPages(){stopCam();$('#mb').innerHTML=`<h2>📄 ${t('pgs')} (${SC.pages.length})</h2><div class="row">${SC.pages.map((m,i)=>`<div style="position:relative"><img src="${m.d}" style="height:110px;border-radius:8px;border:1px solid var(--bd)"><div class="row" style="position:absolute;bottom:2px;left:2px;gap:2px"><button class="btn s" style="padding:0 8px;min-height:28px" data-s="mv:${i}">◀</button><button class="btn s d" style="padding:0 8px;min-height:28px" data-s="del:${i}">✕</button></div></div>`).join('')}</div>
+<div class="row" style="margin:12px 0"><button class="btn s g" data-s="add">${t('plus')}</button></div><label>${t('sname')}<input id="snm" value="Scan-${new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')}"></label><label>${t('project')}<select id="spj">${so(prjO(),'')}</select></label>
+<div class="row" style="margin-top:12px"><button class="btn" data-s="spdf">${t('spdf')}</button><button class="btn g" data-s="simg">${t('simg')}</button><button class="btn g" data-s="close">${t('cancel')}</button></div>`;$('#m').style.display='flex'}
+async function addRec(nm,bl,type,fd,prj){const id=uid();await tx('blobs','readwrite',x=>x.put(bl,id));S.fil.push({id,name:nm,type,size:bl.size,date:Date.now(),cat:cat({name:nm,type}),folder:fd,prj:prj||'',acc:'',fav:false,del:false})}
+$('#sf').onchange=e=>{if(SC){SC.queue=[...e.target.files];nextQ()}e.target.value=''};
+$('#sg').onchange=e=>{if(SC){SC.queue=[...e.target.files];nextQ()}e.target.value=''};
+$('#mb').addEventListener('change',e=>{if(e.target.id=='sfl'&&SC)SC.filt=e.target.value});
+$('#mb').addEventListener('click',async e=>{const b=e.target.closest('[data-s]');if(!b||!SC)return;const k=b.dataset.s;
+ if(k=='snap'){const v=$('#sv');if(SC.stream&&v&&v.videoWidth)return setImg(v,v.videoWidth,v.videoHeight);return $('#sf').click()}
+ if(k=='gal')return $('#sg').click();
+ if(k=='rot'){const o=SC.img,c=document.createElement('canvas');c.width=o.height;c.height=o.width;const x=c.getContext('2d');x.translate(o.height,0);x.rotate(Math.PI/2);x.drawImage(o,0,0);SC.q=SC.q.map(a=>[o.height-a[1],a[0]]);SC.img=c;return scanCrop()}
+ if(k=='auto'){const a=autoQuad(SC.img);if(a){SC.q=a;drawCrop()}toast(a?t('autoyes'):t('autono'));return}
+ if(k=='full'){SC.q=fullQ(SC.img,0);SC.q[1][0]--;SC.q[2][0]--;SC.q[2][1]--;SC.q[3][1]--;drawCrop();return}
+ if(k=='apply'){const c=filt(warp(SC.img,SC.q),SC.filt);SC.pages.push({d:c.toDataURL('image/jpeg',.88),w:c.width,h:c.height});return nextQ()}
+ if(k=='retake'||k=='add')return scanCam();
+ if(k=='pages')return scanPages();
+ if(k=='close'){if(SC.pages.length&&!confirm(t('scanq')))return;stopCam();SC=null;return closeM()}
+ if(k.startsWith('del:')){SC.pages.splice(+k.slice(4),1);return SC.pages.length?scanPages():scanCam()}
+ if(k.startsWith('mv:')){const i=+k.slice(3);if(i>0)[SC.pages[i-1],SC.pages[i]]=[SC.pages[i],SC.pages[i-1]];return scanPages()}
+ if(k=='spdf'||k=='simg'){try{let nm=($('#snm').value.trim()||'Scan').replace(/[\\/:*?"<>|]/g,'_'),pj=$('#spj').value;
+   if(k=='spdf'){const bl=pdfFrom(SC.pages.map(m=>({d:jb(m),w:m.w,h:m.h})));nm=nm.replace(/\.pdf$/i,'')+'.pdf';await addRec(nm,bl,'application/pdf','Scans',pj);const u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=nm;l.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+   else for(let i=0;i<SC.pages.length;i++)await addRec(nm+'-'+(i+1)+'.jpg',new Blob([jb(SC.pages[i])],{type:'image/jpeg'}),'image/jpeg','Scans',pj);
+   log('Scanned '+SC.pages.length+' page(s): '+nm);stopCam();SC=null;closeM();await save();render();toast('✔ '+t('saved'))}catch(er){alert(er.message)}}});
+const V={home:vHome,acc:vAcc,proj:vProj,files:vFiles,work:vWork,zip:vZip,more:vMore},IC={home:'🏠',acc:'📧',proj:'📁',files:'📄',work:'✅',zip:'🗜️'};
+function render(){
+ document.documentElement.dataset.theme=S.set.theme;document.documentElement.lang=S.set.lang;
+ $('#q').placeholder=t('search');$('#bt').textContent=S.set.theme=='dark'?'☀️':'🌙';$('#bl').textContent=S.set.lang=='mr'?'EN':'मरा';
+ $('#nav').innerHTML=Object.keys(V).filter(k=>k!='more').map(k=>`<button class="${k==tab?'on':''}" data-a="nav" data-id="${k}"><i>${IC[k]}</i>${t(k)}</button>`).join('');
+ $('#v').innerHTML=V[tab]();
+ if(tab=='home'&&navigator.storage&&navigator.storage.estimate&&$('#sg'))navigator.storage.estimate().then(e=>{if($('#sg'))$('#sg').textContent=fmt(e.usage)+' / '+fmt(e.quota)}).catch(()=>{});
+ else if($('#sg'))$('#sg').textContent='—';
+}
+const cat=f=>{const n=f.name.toLowerCase(),y=f.type;return y.startsWith('image')?'img':y.startsWith('video')?'vid':n.endsWith('.pdf')?'pdf':/\.(zip|rar|7z)$/.test(n)?'zip':'doc'};
+const get=(arr,id)=>arr.find(x=>x.id==id);
+
+async function act(a,id,el){
+ if(a=='nav'){const was=tab;tab=id;$('#q').value='';window.scrollTo(0,0);try{if(was=='home'&&id!='home')history.pushState({t:1},'');else if(id=='home'&&history.state&&history.state.t){skp=1;history.back()}}catch(e){}return render()}
+ if(a=='tglTheme'||a=='setTheme'){S.set.theme=a=='setTheme'?id:S.set.theme=='dark'?'light':'dark';await save();return render()}
+ if(a=='tglLang'||a=='setLang'){S.set.lang=a=='setLang'?id:S.set.lang=='mr'?'en':'mr';await save();return render()}
+ if(a=='zs'){zsel.has(id)?zsel.delete(id):zsel.add(id);return render()}
+ if(a=='zall'){const L=S.fil.filter(f=>!f.del&&f.cat!='zip');if(L.every(f=>zsel.has(f.id)))zsel.clear();else L.forEach(f=>zsel.add(f.id));return render()}
+ if(a=='zprev'){try{const x=get(S.fil,id),z=await readZip(await tx('blobs','readonly',s=>s.get(id)));$('#mb').innerHTML=`<h2>${esc(x.name)}</h2>`+(z.E.map(e=>`<div class="card" style="word-break:break-all">${e.name.endsWith('/')?'📁':'📄'} ${esc(e.name)}<div class="mu">${fmt(e.us)} → ${fmt(e.cs)} ${e.enc?'🔒':''}</div></div>`).join('')||t('empty'))+`<button class="btn" onclick="closeM()">${t('cancel')}</button>`;$('#m').style.display='flex'}catch(er){alert(t('zerr')+': '+er.message)}return}
+ if(a=='zext'){const x=get(S.fil,id);try{const z=await readZip(await tx('blobs','readonly',s=>s.get(id))),base=x.name.replace(/\.zip$/i,''),todo=z.E.filter(e=>!e.name.endsWith('/'));let n=0,sk=0;
+  for(let i=0;i<todo.length;i++){const e=todo[i];zprog(i/todo.length,e.name);try{const d=await ent(z,e),parts=e.name.split('/').filter(q=>q&&q!='..'&&q!='.'),nm=parts.pop();if(!nm){sk++;continue}const fid=uid();await tx('blobs','readwrite',s=>s.put(new Blob([d]),fid));S.fil.push({id:fid,name:nm,type:'',size:d.length,date:Date.now(),cat:cat({name:nm,type:''}),folder:[base,...parts].join('/'),prj:x.prj,acc:x.acc,fav:false,del:false});n++}catch(er){sk++}}
+  zprog(1,'');log('ZIP extracted: '+x.name+' ('+n+')');alert(n+' '+t('zextok')+(sk?', '+sk+' '+t('zskip'):''))}catch(er){alert(t('zerr')+': '+er.message);return}}
+ if(a=='zmake'){const ids=[...zsel].filter(i=>get(S.fil,i)&&!get(S.fil,i).del);if(!ids.length)return alert(t('znone'));
+  if(ids.reduce((n,i)=>n+get(S.fil,i).size,0)>5e8)return alert(t('zbig'));
+  let nm=(zname.trim()||'archive-'+new Date().toISOString().slice(0,10)).replace(/[\\/:*?"<>|]/g,'_');if(!/\.zip$/i.test(nm))nm+='.zip';
+  try{const used=new Set(),E=[];for(let i=0;i<ids.length;i++){const f=get(S.fil,ids[i]),b=await tx('blobs','readonly',s=>s.get(f.id));if(!b)throw new Error(f.name+': data missing');zprog(i/ids.length,f.name);
+   const n0=(f.folder?f.folder.replace(/^\/+|\/+$/g,'')+'/':'')+f.name;let k=n0,c=1;while(used.has(k))k=n0.replace(/(\.[^./]*)?$/,' ('+(c++)+')$1');used.add(k);E.push({name:k,data:new Uint8Array(await b.arrayBuffer()),date:f.date})}
+   const bl=await makeZip(E,zprog),zid=uid();await tx('blobs','readwrite',s=>s.put(bl,zid));S.fil.push({id:zid,name:nm,type:'application/zip',size:bl.size,date:Date.now(),cat:'zip',folder:'',prj:zpj,acc:zac,fav:false,del:false});
+   log('ZIP created: '+nm+' ('+ids.length+')');zsel.clear();zname='';alert(t('zdone')+': '+nm+' ('+fmt(bl.size)+')')}catch(er){alert(t('zerr')+': '+er.message);return}}
+
+ if(a=='addAcc'||a=='editAcc'){const x=id?get(S.acc,id):{};return form(t(id?'edit':'add')+' – '+t('acc'),[F('name','name',x.name,0,0,1),F('prov','prov',x.prov||'Gmail','select',PROVS.map(q=>[q,q])),F('email','email',x.email,'email',0,1),F('note','note',x.note,'textarea')],o=>{if(S.acc.some(z=>z.id!=id&&String(z.email).toLowerCase()==o.email.toLowerCase())){alert(t('dupmail'));throw 0}if(id)Object.assign(x,o);else S.acc.push({id:uid(),...o});log((id?'Account edited: ':'Account added: ')+o.email)})}
+ if(a=='delAcc'){if(!confirm(t('confirm')))return;const x=get(S.acc,id);S.acc=S.acc.filter(z=>z.id!=id);S.prj.forEach(p=>{if(p.acc==id)p.acc=''});S.fil.forEach(p=>{if(p.acc==id)p.acc=''});log('Account removed: '+x.email)}
+ if(a=='addProj'||a=='editProj'){const x=id?get(S.prj,id):{status:'Pending',pri:'Medium'};return form(t(id?'edit':'add')+' – '+t('proj'),[F('name','name',x.name,0,0,1),F('desc','desc',x.desc,'textarea'),F('acc','account',x.acc,'select',accO()),F('start','start',x.start,'date'),F('dead','dead',x.dead,'date'),F('pri','pri',x.pri,'select',PR.map(p=>[p,p])),F('status','status',x.status,'select',ST.map(s=>[s,t(stl(s))]))],o=>{if(id)Object.assign(x,o);else S.prj.push({id:uid(),arch:false,...o});log((id?'Project edited: ':'Project created: ')+o.name+' ['+o.status+']')})}
+ if(a=='arcProj'){const x=get(S.prj,id);x.arch=!x.arch;log('Project '+(x.arch?'archived: ':'restored: ')+x.name)}
+ if(a=='delProj'){if(!confirm(t('confirmP')))return;const x=get(S.prj,id);S.prj=S.prj.filter(z=>z.id!=id);[S.fil,S.notes,S.tasks].forEach(l=>l.forEach(z=>{if(z.prj==id)z.prj=''}));log('Project deleted: '+x.name)}
+ if(a=='addTask'){return form(t('add')+' – '+t('tasks'),[F('title','title','',0,0,1),F('due','due','','date'),F('pri','pri','Medium','select',PR.map(p=>[p,p])),F('prj','project','','select',prjO())],o=>{S.tasks.push({id:uid(),done:false,...o});log('Task added: '+o.title)})}
+ if(a=='togT'){const x=get(S.tasks,id);x.done=el.checked;log((x.done?'Task completed: ':'Task reopened: ')+x.title)}
+ if(a=='delT'){if(!confirm(t('confirm')))return;S.tasks=S.tasks.filter(z=>z.id!=id)}
+ if(a=='addNote'||a=='editNote')return openNote(id);
+ if(a=='cpN'){const x=get(S.notes,id);return copyTxt((x.title?x.title+'\n':'')+x.body)}
+ if(a=='expN')return chooser([id]);
+ if(a=='expAll')return chooser(S.notes.map(z=>z.id));
+ if(a=='favN'){const x=get(S.notes,id);x.fav=!x.fav}
+ if(a=='delNote'){if(!confirm(t('confirm')))return;for(const b of get(S.notes,id).aud||[])await delBlob(b);S.notes=S.notes.filter(z=>z.id!=id)}
+ if(a=='addFile')return $('#fp').click();
+ if(a=='scan')return openScan();
+ if(a=='favF'){const x=get(S.fil,id);x.fav=!x.fav}
+ if(a=='editF'){const x=get(S.fil,id);return form(t('edit'),[F('name','ren',x.name,0,0,1),F('folder','folder',x.folder),F('prj','project',x.prj,'select',prjO()),F('acc','account',x.acc,'select',accO())],o=>{Object.assign(x,o);log('File updated: '+o.name)})}
+ if(a=='copyF'){const x=get(S.fil,id),b=await tx('blobs','readonly',s=>s.get(x.id)),n={...x,id:uid(),name:'Copy of '+x.name,date:Date.now()};await tx('blobs','readwrite',s=>s.put(b,n.id));S.fil.push(n);log('File copied: '+x.name)}
+ if(a=='delF'){get(S.fil,id).del=true;log('File to bin: '+get(S.fil,id).name)}
+ if(a=='restF'){get(S.fil,id).del=false}
+ if(a=='purgeF'){if(!confirm(t('confirmP')))return;await tx('blobs','readwrite',s=>s.delete(id));S.fil=S.fil.filter(z=>z.id!=id)}
+ if(a=='openF'){const x=get(S.fil,id),b=await tx('blobs','readonly',s=>s.get(id));if(!b)return alert('File data missing');const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.target='_blank';l.download=x.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),60000);return}
+ if(a=='exp'){S.lastBackup=Date.now();log('Backup exported');const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='MyWorkManager-backup-'+new Date().toISOString().slice(0,10)+'.json';l.click()}
+ if(a=='imp'){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d||typeof d!='object'||!['acc','prj','fil','tasks','notes','act'].every(k=>Array.isArray(d[k])&&d[k].every(z=>z&&typeof z=='object'))||!d.set||typeof d.set!='object')throw 0;if(!confirm(t('impw')))return;S=d;norm();await save();render();alert(t('impok'))}catch(e){alert(t('imperr'))}};return i.click()}
+ await save();render();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&b.type!='checkbox')act(b.dataset.a,b.dataset.id,b)});
+document.addEventListener('change',e=>{const b=e.target;if(b.type=='checkbox'&&b.dataset.a)return act(b.dataset.a,b.dataset.id,b);
+ if(b.id=='pf'){pfil=b.value;render()}if(b.id=='pa'){showArch=b.checked;render()}if(b.id=='ff'){ffil=b.value;render()}if(b.id=='fs'){fsort=b.value;render()}
+ if(b.id=='zpj')zpj=b.value;if(b.id=='zac')zac=b.value;if(b.id=='lg'){S.set.lang=b.value;save();render()}if(b.id=='th'){S.set.theme=b.value;save();render()}});
+$('#q').oninput=render;document.addEventListener('input',e=>{if(e.target.id=='zn')zname=e.target.value});
+$('#fp').onchange=async e=>{let n=0;for(const f of e.target.files){try{const id=uid();await tx('blobs','readwrite',s=>s.put(f,id));S.fil.push({id,name:f.name,type:f.type||'',size:f.size,date:Date.now(),cat:cat({name:f.name,type:f.type||''}),folder:'',prj:'',acc:'',fav:false,del:false});n++}catch(x){alert('Could not store '+f.name+': '+x)}}
+ if(n)log(n+' file(s) added');e.target.value='';await save();render()};
+let mh=false,skp=0;
+new MutationObserver(()=>{const o=$('#m').style.display=='flex';try{if(o&&!mh){mh=true;history.pushState({m:1},'')}else if(!o&&mh){mh=false;if(history.state&&history.state.m){skp=1;history.back()}}}catch(e){}}).observe($('#m'),{attributes:true,attributeFilter:['style']});
+addEventListener('popstate',()=>{if(skp){skp=0;return}if(mh){mh=false;stopMedia();if(D)D=null;if(SC){stopCam();SC=null}$('#m').style.display='none'}else if(tab!='home'){tab='home';$('#q').value='';render()}});
+(async()=>{
+ try{db=await idb();S=await tx('kv','readonly',s=>s.get('state'))}catch(e){alert('Storage unavailable (private mode?): '+e)}
+ S=S||{acc:[],prj:[],fil:[],tasks:[],notes:[],act:[],set:{lang:'mr',theme:'light'},lastBackup:0};
+ norm();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+ render();
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script></body></html>
