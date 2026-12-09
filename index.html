@@ -150,7 +150,7 @@ function vAcc(){const q=$('#q').value.trim().toLowerCase();
 function vProj(){const q=$('#q').value.trim().toLowerCase();
  const L=S.prj.filter(p=>(showArch||!p.arch)&&(pfil=='all'||(pfil=='star'?p.star:p.status==pfil))&&matches(q,p.name,p.desc,accN(p.acc),p.tags));L.sort((a,b)=>(b.star?1:0)-(a.star?1:0));
  return head(t('projs'),`<button class="btn" data-a="addProj">${t('add')}</button>`)+`<div class="row"><select id="pf" style="flex:1"><option value="all">${t('all2')}</option><option value="star" ${pfil=='star'?'selected':''}>${t('starred')}</option>${ST.map(s=>`<option value="${s}" ${pfil==s?'selected':''}>${t(stl(s))}</option>`).join('')}</select><label class="row" style="margin:0"><input type="checkbox" id="pa" style="width:auto" ${showArch?'checked':''}> ${t('inc')}</label></div><br>`+
- (L.map(p=>`<div class="card"><div class="row sp"><b>${p.star?'⭐ ':''}${esc(p.name)}</b>${badge(p.status)}</div><div class="mu">📧 ${esc(accN(p.acc))||'—'} · <span class="${p.pri}">${p.pri}</span> · ${t('dead')}: ${p.dead||'—'}</div><div>${esc(p.desc)}</div><div class="mu">${t('nf')}: ${S.fil.filter(f=>f.prj==p.id&&!f.del).length} · ${t('notes')}: ${S.notes.filter(n=>n.prj==p.id).length}</div>${projExtra(p)}<div class="row" style="margin-top:8px"><button class="btn s" data-a="openProj" data-id="${p.id}">${t('open')}</button><button class="btn s g" data-a="starProj" data-id="${p.id}">${'⭐'}</button><button class="btn s g" data-a="editProj" data-id="${p.id}">${t('edit')}</button><button class="btn s g" data-a="arcProj" data-id="${p.id}">${p.arch?t('unarch'):t('arch')}</button><button class="btn s d" data-a="delProj" data-id="${p.id}">${t('del')}</button></div></div>`).join('')||`<p class="mu">${t('empty')}</p>`)}
+ (L.map(p=>`<div class="card"><div class="row sp"><b>${p.star?'⭐ ':''}${esc(p.name)}</b>${badge(p.status)}</div><div class="mu">📧 ${esc(accN(p.acc))||'—'} · <span class="${p.pri||'Medium'}">${p.pri||'Medium'}</span> · ${t('dead')}: ${p.dead||'—'}</div><div>${esc(p.desc)}</div><div class="mu">${t('nf')}: ${S.fil.filter(f=>f.prj==p.id&&!f.del).length} · ${t('notes')}: ${S.notes.filter(n=>n.prj==p.id).length}</div>${projExtra(p)}<div class="row" style="margin-top:8px"><button class="btn s" data-a="openProj" data-id="${p.id}">${t('open')}</button><button class="btn s g" data-a="starProj" data-id="${p.id}">${'⭐'}</button><button class="btn s g" data-a="editProj" data-id="${p.id}">${t('edit')}</button><button class="btn s g" data-a="arcProj" data-id="${p.id}">${p.arch?t('unarch'):t('arch')}</button><button class="btn s d" data-a="delProj" data-id="${p.id}">${t('del')}</button></div></div>`).join('')||`<p class="mu">${t('empty')}</p>`)}
 function vFiles(){const q=$('#q').value.trim().toLowerCase();
  const dup=new Set(),seen={};S.fil.filter(f=>!f.del).forEach(f=>{const k=f.name+f.size;if(seen[k]){dup.add(f.id);dup.add(seen[k])}else seen[k]=f.id});
  let L=S.fil.filter(f=>ffil=='bin'?f.del:!f.del&&(ffil=='all'||(ffil=='fav'?f.fav:f.cat==ffil))&&matches(q,f.name,f.folder,prjN(f.prj)));
@@ -773,7 +773,7 @@ V.tools=()=>`<h2>🧰 ${t('tools')}</h2><div class="grid">${[['spStart','📷','
 FA.mailGo=()=>act('nav','acc');FA.zipGo=()=>act('nav','zip');FA.pdfMk=()=>FA.pdStart();
 /* ---- helpers ---- */
 const jpgBytes=async(c,q)=>new Uint8Array(await (await new Promise(r=>c.toBlob(r,'image/jpeg',q||.9))).arrayBuffer());
-const toCanvas=async(file,max)=>{let bm;try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bm=await createImageBitmap(file)}const k=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(2,Math.round(bm.width*k));c.height=Math.max(2,Math.round(bm.height*k));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c};
+const toCanvas=async(file,max)=>{let bm;try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bm=await createImageBitmap(file)}const k=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(2,Math.round(bm.width*k));c.height=Math.max(2,Math.round(bm.height*k));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);try{bm.close()}catch(e){}return c};
 const pick=(multi,cam,acc,dir)=>new Promise(r=>{const i=document.createElement('input');i.type='file';i.accept=acc||'image/*';if(multi)i.multiple=true;if(cam)i.setAttribute('capture','environment');if(dir)i.setAttribute('webkitdirectory','');i.onchange=()=>r([...i.files]);i.oncancel=()=>r([]);i.click()});
 const modal=h=>{$('#mb').innerHTML=h;$('#m').style.display='flex'};
 const clone=c=>{const n=document.createElement('canvas');n.width=c.width;n.height=c.height;n.getContext('2d').drawImage(c,0,0);return n};
@@ -831,12 +831,19 @@ FA.ceAuto=()=>{CE.it.q=detectQuad(CE.it.src);ceDraw()};FA.ceFull=()=>{const s=CE
 FA.ceRot=()=>{const it=CE.it,s=it.src,c=document.createElement('canvas');c.width=s.height;c.height=s.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(s,0,0);it.src=c;it.q=detectQuad(c);const t0=$('#mb h2').textContent;cropEditor(it,t0,CE.onNext,CE.onCancel)};
 FA.ceNext=()=>{const f=CE.onNext;modal(`<p>${t('busy')}</p>`);setTimeout(()=>f(CE.it),30)};FA.ceCancel=()=>{const f=CE.onCancel;if(f)f();else closeM()};
 /* ---- restoration pipeline (shared by photo restore & scanner "soft") ---- */
-function restore(src,o){const w=src.width,h=src.height,im=src.getContext('2d').getImageData(0,0,w,h),d=im.data;
- if(o.dust){const DX={1:1.5,2:1,3:.7}[o.dust]||1,TH={1:[34,40,46],2:[24,30,36],3:[16,22,28]}[o.dust]||[24,30,36],LM=new Float32Array(w*h),mk=new Uint8Array(w*h);for(let i=0,j=0;j<w*h;i+=4,j++)LM[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];
-  for(let r=1;r<=3;r++){const thr=TH[r-1],off=[-r,r].flatMap(a=>[[a,0],[0,a]]).concat([[-r,-r],[r,-r],[-r,r],[r,r]]).map(z=>z[1]*w+z[0]);
-   for(let y=r;y<h-r;y++)for(let x=r;x<w-r;x++){const j=y*w+x,L=LM[j];let s=0;const ls=[];for(let k=0;k<8;k++){const v=LM[j+off[k]];ls.push(v);s+=v}if(Math.abs(L-s/8)<thr*.6)continue;ls.sort((p,q)=>p-q);if(Math.abs(L-(ls[3]+ls[4])/2)<thr)continue;if(L>ls[5]+thr*DX||L<ls[2]-thr*DX)mk[j]=1}}
-  const m2=new Uint8Array(mk);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const j=y*w+x;if(mk[j]){m2[j-1]=m2[j+1]=m2[j-w]=m2[j+w]=1}}
-  for(let it=0;it<10;it++){const fill=[];for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const j=y*w+x;if(!m2[j])continue;let n=0,r=0,g=0,b=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const q=j+dy*w+dx;if(!m2[q]){const i=q*4;r+=d[i];g+=d[i+1];b+=d[i+2];n++}}if(n>=2)fill.push([j,r/n,g/n,b/n])}if(!fill.length)break;for(const f of fill){const i=f[0]*4;d[i]=f[1];d[i+1]=f[2];d[i+2]=f[3];m2[f[0]]=0}}}
+function restoreCore(d,w,h,o){
+ if(o.dust){const DX0={1:1.5,2:1,3:.7}[o.dust]||1,TH0={1:[34,40,46],2:[24,30,36],3:[16,22,28]}[o.dust]||[24,30,36],N=w*h,LM=new Float32Array(N);for(let i=0,j=0;j<N;i+=4,j++)LM[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+  /* grain estimate: mean abs deviation from 4-neighbour mean on a sample */
+  let ns=0,nc=0;for(let y=2;y<h-2;y+=3)for(let x=2;x<w-2;x+=3){const j=y*w+x;ns+=Math.abs(LM[j]-(LM[j-1]+LM[j+1]+LM[j-w]+LM[j+w])/4);nc++}const gr=nc?ns/nc:0,gk=Math.max(1,gr/3.2);
+  let mk=null,cnt=0,scale=gk;
+  for(let attempt=0;attempt<3;attempt++){mk=new Uint8Array(N);cnt=0;const DX=DX0*scale;
+   for(let r=1;r<=3;r++){const thr=TH0[r-1]*scale,off=[-r,r].flatMap(a=>[[a,0],[0,a]]).concat([[-r,-r],[r,-r],[-r,r],[r,r]]).map(z=>z[1]*w+z[0]),ls=new Float32Array(8),srt=[0,0,0,0,0,0,0,0];
+    for(let y=r;y<h-r;y++)for(let x=r;x<w-r;x++){const j=y*w+x,L=LM[j];let s=0;for(let k=0;k<8;k++){const v=LM[j+off[k]];ls[k]=v;s+=v}if(Math.abs(L-s/8)<thr*.6)continue;const q=Array.from(ls).sort((p,q2)=>p-q2);if(Math.abs(L-(q[3]+q[4])/2)<thr)continue;if(L>q[5]+thr*DX||L<q[2]-thr*DX){if(!mk[j]){mk[j]=1;cnt++}}}}
+   if(cnt<=N*.02)break;scale*=1.6;if(attempt==2)cnt=-1}
+  if(cnt>0){const m2=new Uint8Array(mk);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const j=y*w+x;if(mk[j]){m2[j-1]=m2[j+1]=m2[j-w]=m2[j+w]=1}}
+   let idx=new Int32Array(Math.min(N,cnt*5+16)),vals=new Float32Array(idx.length*3);
+   for(let it=0;it<8;it++){let f=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const j=y*w+x;if(!m2[j])continue;let n=0,r=0,g=0,b=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const q=j+dy*w+dx;if(!m2[q]){const i=q*4;r+=d[i];g+=d[i+1];b+=d[i+2];n++}}if(n>=2){if(f>=idx.length)break;idx[f]=j;vals[f*3]=r/n;vals[f*3+1]=g/n;vals[f*3+2]=b/n;f++}}
+    if(!f)break;for(let k=0;k<f;k++){const j=idx[k],i=j*4;d[i]=vals[k*3];d[i+1]=vals[k*3+1];d[i+2]=vals[k*3+2];m2[j]=0}}}}
  for(let p=0;p<(o.dn||0);p++){const cp=new Uint8ClampedArray(d),sg=2*(22+p*10)*(22+p*10);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;let r=0,g=0,b=0,ws=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const j=i+(dy*w+dx)*4,df=(cp[j]-cp[i])**2+(cp[j+1]-cp[i+1])**2+(cp[j+2]-cp[i+2])**2,wt=Math.exp(-df/sg)*(dx||dy?1:1.4);r+=cp[j]*wt;g+=cp[j+1]*wt;b+=cp[j+2]*wt;ws+=wt}d[i]=r/ws;d[i+1]=g/ws;d[i+2]=b/ws}}
  const lo=[0,0,0],hi=[255,255,255];if(o.fix>0){const H=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)];for(let i=0;i<d.length;i+=4){H[0][d[i]]++;H[1][d[i+1]]++;H[2][d[i+2]]++}const N=w*h;for(let c=0;c<3;c++){let a=0,l=0;while(l<255&&a+H[c][l]<N*.002){a+=H[c][l];l++}a=0;let r=255;while(r>0&&a+H[c][r]<N*.002){a+=H[c][r];r--}if(r-l<60){const m=(r+l)/2;l=Math.max(0,m-30);r=Math.min(255,m+30)}lo[c]=l;hi[c]=r}}
  const f=o.fix/100,con=1+o.con/100,br=o.bri*1.6,sat=o.sat/100,wm=(o.warm||0)*.6,sd=(o.shd||0)/100,hl=(o.hil||0)/100,lut=[0,1,2].map(c=>{const t=new Uint8ClampedArray(256);for(let v=0;v<256;v++){let s=(v-lo[c])/(hi[c]-lo[c])*255;s=v*(1-f)+s*f;s=(s-128)*con+128+br;if(sd>0&&s<128)s+=(128-s)*sd*.55;if(hl>0&&s>170)s-=(s-170)*hl*.5;s+=c==0?wm:c==2?-wm:0;t[v]=s}return t});
@@ -845,7 +852,11 @@ function restore(src,o){const w=src.width,h=src.height,im=src.getContext('2d').g
   for(let ty=0;ty<TY;ty++)for(let tx2=0;tx2<TX;tx2++){const x0=Math.floor(tx2*tw),x1=Math.floor((tx2+1)*tw),y0=Math.floor(ty*th),y1=Math.floor((ty+1)*th),hs=new Float32Array(256);let n=0;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){hs[L[y*w+x]]++;n++}const clip=Math.max(1,n/256*3);let ex=0;for(let i=0;i<256;i++)if(hs[i]>clip){ex+=hs[i]-clip;hs[i]=clip}const add=ex/256;let c=0;const lut=new Float32Array(256);for(let i=0;i<256;i++){c+=hs[i]+add;lut[i]=c/(n||1)*255}luts.push(lut)}
   for(let y=0;y<h;y++){const fy=Math.min(TY-1.001,Math.max(0,y/th-.5)),y0=Math.floor(fy),wy=fy-y0;for(let x=0;x<w;x++){const fx=Math.min(TX-1.001,Math.max(0,x/tw-.5)),x0=Math.floor(fx),wx=fx-x0,l=L[y*w+x],a=luts[y0*TX+x0][l]*(1-wx)+luts[y0*TX+x0+1][l]*wx,b=luts[(y0+1)*TX+x0][l]*(1-wx)+luts[(y0+1)*TX+x0+1][l]*wx,nl=a*(1-wy)+b*wy,tg=l+(nl-l)*amt,i=(y*w+x)*4,k=l>0?tg/l:1;d[i]=Math.min(255,d[i]*k);d[i+1]=Math.min(255,d[i+1]*k);d[i+2]=Math.min(255,d[i+2]*k)}}}
  if(o.sh>0){const cp=new Uint8ClampedArray(d),a=o.sh/100*1.1;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;for(let k=0;k<3;k++){const bl=(cp[i+k]*4+cp[i-4+k]+cp[i+4+k]+cp[i-w*4+k]+cp[i+w*4+k])/8;d[i+k]=cp[i+k]+a*(cp[i+k]-bl)}}}
- const out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').putImageData(im,0,0);return out}
+ }
+function restore(src,o){const w=src.width,h=src.height,im=src.getContext('2d').getImageData(0,0,w,h);restoreCore(im.data,w,h,o);const out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').putImageData(im,0,0);return out}
+let RW=null,RWid=0,RWp={};
+function restoreAsync(src,o){return new Promise(res=>{const sync=()=>setTimeout(()=>res(restore(src,o)),20);try{if(!RW){RW=new Worker(URL.createObjectURL(new Blob([restoreCore.toString()+";onmessage=e=>{const{id,buf,w,h,o}=e.data,d=new Uint8ClampedArray(buf);try{restoreCore(d,w,h,o)}catch(er){}postMessage({id,buf:d.buffer},[d.buffer])}"],{type:'text/javascript'})));RW.onmessage=e=>{const f=RWp[e.data.id];delete RWp[e.data.id];f&&f(e.data.buf)};RW.onerror=()=>{RW=null;Object.values(RWp).forEach(f=>f(null));RWp={}}}
+ const w=src.width,h=src.height,im=src.getContext('2d').getImageData(0,0,w,h),id=++RWid;RWp[id]=buf=>{if(!buf)return sync();const out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(buf),w,h),0,0);res(out)};RW.postMessage({id,buf:im.data.buffer,w,h,o},[im.data.buffer])}catch(e){RW=null;sync()}})}
 /* =============== DOCUMENT SCANNER =============== */
 let SP={mode:'doc',pages:[],i:0,exp:{size:'a4',mar:8,q:.85,comb:1,lang:'eng'}};
 const SPF={doc:'magic',id:'magic',rec:'scan',wb:'wb'};
@@ -907,7 +918,7 @@ FA.spOcr=async()=>{readExp();OCR.stop=0;const en=$('#spoe')?$('#spoe').checked:1
   for(let i=0;i<N&&!OCR.stop;i++){const src=ocrPrep(SP.pages[i].res,en);const r=await Tesseract.recognize(src,lang,{logger:z=>{if(z.progress!=null){const pr=(i+z.progress)/N;const b=$('#ocb'),s=$('#ocs');if(b)b.style.width=Math.round(pr*100)+'%';if(s)s.textContent=`${i+1}/${N} · ${z.status} ${Math.round((z.progress||0)*100)}%`}}});const tx=r.data.text.trim();out+=(N>1?`— ${i+1} —\n`:'')+tx+'\n\n';cf.push(Math.round(r.data.confidence||0));pages.push(tx)}
   if(!out.trim()){alert(t('ocrerr'));return FA.spMgr&&FA.spMgr()}
   OCR.raw=out.trim();OCR.cf=cf;OCR.tx=ocrClean(OCR.raw);OCR.res=OCR.tx;ocrShow()}catch(er){alert(t('ocrerr')+': '+er.message)}};
-window.__t={pdfFrom:(...a)=>pdfFrom(...a),get SP(){return SP},docInfo:tx=>docInfo(tx),deskewC,get PR(){return PR},ocrFind,ocrClean,vcard,prPrev,detectQuads,warp,filt,restore,ocrPrep,smart:(...a)=>smart(...a),get PRE(){return PRE},thumbC:(...a)=>thumbC(...a),rotC};
+window.__t={restoreAsync:(...a)=>restoreAsync(...a),pdfFrom:(...a)=>pdfFrom(...a),get SP(){return SP},docInfo:tx=>docInfo(tx),deskewC,get PR(){return PR},ocrFind,ocrClean,vcard,prPrev,detectQuads,warp,filt,restore,ocrPrep,smart:(...a)=>smart(...a),get PRE(){return PRE},thumbC:(...a)=>thumbC(...a),rotC};
 function ocrShow(){const tx=$('#otx2')?$('#otx2').value:OCR.res,f=ocrFind(tx),chip=(a,k)=>a.map(v=>`<button class="btn s g" data-a="ocCp" data-id="${esc(v)}">${esc(v)}</button>`).join(''),avg=OCR.cf.length?Math.round(OCR.cf.reduce((a,b)=>a+b,0)/OCR.cf.length):0;OCR.f=f;
  modal(`<h2>🔤 OCR <span class="mu" style="font-size:13px">${avg}%${OCR.cf.length>1?' ('+OCR.cf.join('/')+')':''}</span></h2><textarea id="otx2" rows="11">${esc(tx)}</textarea>
  ${(f.em.length+f.ur.length+f.ph.length)?`<div class="row" style="flex-wrap:wrap;margin:8px 0">${chip(f.ph)}${chip(f.em)}${chip(f.ur)}</div>`:''}
@@ -925,8 +936,8 @@ function smart(prev){const c=thumbC(prev,200),d=c.getContext('2d').getImageData(
  if(s<.1){o.mode='g';o.sat=0}else if(s<.2)o.sat=125;else if(s<.3)o.sat=112;else o.sat=105;
  o.fix=Math.round(Math.min(100,Math.max(55,45+dev*380)));o.con=rg<150?18:rg<200?10:4;o.shd=rg<150?12:0;o.cl=rg<150?22:rg<200?12:6;o.dust=rg<150?2:1;return o}
 const thumbC=(c,m)=>{const k=Math.min(1,m/Math.max(c.width,c.height)),n=document.createElement('canvas');n.width=Math.max(1,Math.round(c.width*k));n.height=Math.max(1,Math.round(c.height*k));n.getContext('2d').drawImage(c,0,0,n.width,n.height);return n};
-let PR={items:[],i:0,saved:[],o:{...PRE.p1},tm:0};
-FA.prStart=()=>{PR={items:[],i:0,saved:[],o:{...PRE.p1},tm:0};prHome()};
+let PR={items:[],i:0,saved:[],o:{...PRE.p1},tm:0,tk2:0};
+FA.prStart=()=>{PR={items:[],i:0,saved:[],o:{...PRE.p1},tm:0,tk2:0};prHome()};
 function prHome(){modal(`<h2>🖼️ ${t('tl_ph')}</h2><p class="mu">${t('pr_tip')}</p><div class="row" style="flex-direction:column;align-items:stretch;gap:10px"><button class="btn" data-a="prPick" data-id="cam">${t('pr_cam')}</button><button class="btn g" data-a="prPick" data-id="gal">${t('gal')}</button><button class="btn g" onclick="closeM()">${t('cancel2')}</button></div>`)}
 FA.prPick=async m=>{const fs=await pick(m=='gal',m=='cam');if(!fs.length)return;modal(`<p>${t('busy')}</p>`);const first=PR.items.length;let found=0;try{for(const f of fs){const c=await toCanvas(f,2600),Q=detectQuads(c,m=='gal'?8:1),nm=(f.name||'photo').replace(/\.[^.]+$/,'');Q.forEach((q,i)=>PR.items.push({name:Q.length>1?nm+'-'+(i+1):nm,src:c,q}));found+=Q.length}}catch(e){alert(t('err'));if(!PR.items.length)return prHome()}
  PR.i=first;PR.found=found;prCrop()};
@@ -940,14 +951,14 @@ ${SL.map(s=>`<label class="mu" style="display:block">${t(s[1])} <b id="pv_${s[0]
  const h=$('#prh'),sh=v=>{if(v){const c=$('#prv');c.width=PR.b.width;c.height=PR.b.height;c.getContext('2d').drawImage(PR.b,0,0)}else prDraw()};h.onpointerdown=()=>sh(1);h.onpointerup=h.onpointerleave=h.onpointercancel=()=>sh(0);PR.cmp=null;PR.z=0;prCmpWire();prPrev()}
 function trimC(c,pc){pc=+pc||0;if(pc<=0)return c;const dx=Math.round(c.width*pc/100),dy=Math.round(c.height*pc/100),n=document.createElement('canvas');n.width=Math.max(8,c.width-2*dx);n.height=Math.max(8,c.height-2*dy);n.getContext('2d').drawImage(c,dx,dy,n.width,n.height,0,0,n.width,n.height);return n}
 function prDraw(){const c=$('#prv'),it=PR.items[PR.i];if(!c||!it.res)return;const r=it.res,x=c.getContext('2d');c.width=r.width;c.height=r.height;x.drawImage(r,0,0);if(PR.cmp!=null&&PR.b){const sx=Math.round(r.width*PR.cmp);x.save();x.beginPath();x.rect(0,0,sx,r.height);x.clip();x.drawImage(PR.b,0,0,r.width,r.height);x.restore();x.fillStyle='#fff';x.fillRect(sx-1,0,3,r.height);x.fillStyle='#2563eb';x.beginPath();x.arc(sx,r.height/2,Math.max(10,r.width/40),0,7);x.fill()}}
-function prPrev(){const it=PR.items[PR.i],c=$('#prv');if(!c)return;let b=trimC(it.prev,PR.o.trim);if(PR.o.str)b=rotC(b,PR.o.str);PR.b=b;it.res=restore(b,PR.o);prDraw()}
+function prPrev(){const it=PR.items[PR.i],c=$('#prv');if(!c)return;let b=trimC(it.prev,PR.o.trim);if(PR.o.str)b=rotC(b,PR.o.str);PR.b=b;const tok=++PR.tk2;restoreAsync(b,{...PR.o}).then(r=>{if(tok!==PR.tk2)return;it.res=r;prDraw()})}
 FA.prCmp=()=>{PR.cmp=PR.cmp==null?.5:null;prDraw()};
 FA.prZoom=()=>{const c=$('#prv');PR.z=!PR.z;c.style.maxHeight=PR.z?'none':'38vh';c.parentNode.style.overflow=PR.z?'auto':''};
 function prCmpWire(){const c=$('#prv');if(!c)return;const mv=e=>{if(PR.cmp==null||!PR.drag)return;const r=c.getBoundingClientRect();PR.cmp=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));prDraw()};c.onpointerdown=e=>{if(PR.cmp!=null){PR.drag=1;mv(e);try{c.setPointerCapture(e.pointerId)}catch(_){}}else FA.prZoom()};c.onpointermove=mv;c.onpointerup=c.onpointercancel=()=>{PR.drag=0};c.style.touchAction='pan-y'}
-window.prSet=(k,v)=>{PR.o[k]=v;const e=$('#pv_'+k);if(e)e.textContent=v;if(k!='up'){clearTimeout(PR.tm);PR.tm=setTimeout(prPrev,90)}};
+window.prSet=(k,v)=>{PR.o[k]=v;const e=$('#pv_'+k);if(e)e.textContent=v;if(k!='up'){clearTimeout(PR.tm);PR.tm=setTimeout(prPrev,140)}};
 FA.prPre=k=>{if(k=='p0'){PR.o=smart(PR.items[PR.i].prev);PR.o.auto=1}else{PR.o={...PRE[k],auto:1}}prUI()};FA.prMode=m=>{PR.o.mode=m;[...$('#prm').children].forEach(b=>b.classList.toggle('on',b.dataset.id==m));prPrev()};
 FA.prBack=()=>prCrop();
-async function prFinal(it){let b=trimC(it.base,PR.o.trim);if(PR.o.str)b=rotC(b,PR.o.str);const u=+PR.o.up||1;if(u>1){const n=document.createElement('canvas');n.width=Math.round(b.width*u);n.height=Math.round(b.height*u);const x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,n.width,n.height);b=n}return restore(b,PR.o)}
+async function prFinal(it){let b=trimC(it.base,PR.o.trim);if(PR.o.str)b=rotC(b,PR.o.str);let u=+PR.o.up||1;if(u>1){u=Math.min(u,3200/Math.max(b.width,b.height));if(u<1.05)u=1}if(u>1){const n=document.createElement('canvas');n.width=Math.round(b.width*u);n.height=Math.round(b.height*u);const x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,n.width,n.height);b=n}return restoreAsync(b,{...PR.o})}
 async function prSaveOne(it){const c=await prFinal(it),by=await jpgBytes(c,.92),nm=(it.name||'photo')+'-restored-'+Date.now().toString(36).slice(-4)+'.jpg';await addRec(nm,new Blob([by],{type:'image/jpeg'}),'image/jpeg','Restored photos','');PR.saved.push({nm,d:by,w:c.width,h:c.height,th:thumb(c,90)})}
 FA.prSave=async()=>{toast(t('busy'));await prSaveOne(PR.items[PR.i]);await save();if(PR.i<PR.items.length-1){PR.i++;return prCrop()}prDone()};
 FA.prAll=async()=>{for(let i=PR.i;i<PR.items.length;i++){const it=PR.items[i];toast(t('busy')+' '+(i+1)+'/'+PR.items.length);if(!it.base)it.base=warp(it.src,it.q);await prSaveOne(it)}await save();prDone()};
@@ -1043,7 +1054,7 @@ function lvStop(){if(LV){clearInterval(LV.iv);if(LV.st)LV.st.getTracks().forEach
 FA.spLive=async()=>{lvStop();LV={n:0,auto:true,stab:0,lq:null,cool:0,busy:0};
  modal(`<h2>${t('sp_live')} <span id="lvn" class="mu"></span></h2><div style="position:relative"><video id="lvv" playsinline autoplay muted style="width:100%;border-radius:12px;background:#000;max-height:58vh"></video><canvas id="lvo" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></canvas></div><div class="mu" id="lvm" style="margin:6px 0;min-height:18px">${t('sp_hold')}</div><div class="row" style="flex-wrap:wrap"><button class="btn" data-a="lvSnap">${t('sp_snap')}</button><label class="row" style="margin:0"><input type="checkbox" id="lva" checked style="width:22px;height:22px"> ${t('sp_auto')}</label><button class="btn g" data-a="lvTorch">🔦</button><button class="btn g" data-a="lvDone">${t('sp_done')}</button></div>`);
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){lvStop();return FA.spPick('cam')}
- try{LV.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});const v=$('#lvv');if(!v){lvStop();return}v.srcObject=LV.st;LV.iv=setInterval(lvTick,350)}catch(e){lvStop();FA.spPick('cam')}};
+ try{LV.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});const v=$('#lvv');if(!v){lvStop();return}v.srcObject=LV.st;LV.iv=setInterval(lvTick,500)}catch(e){lvStop();FA.spPick('cam')}};
 const lvFull=q=>q.length==4&&q[0][0]==0&&q[0][1]==0&&q[2][0]>0;
 function lvTick(){const v=$('#lvv'),o=$('#lvo');if(!LV||!v||!o||!v.videoWidth)return;const W=v.videoWidth,H=v.videoHeight,k=320/Math.max(W,H),w=Math.round(W*k),h=Math.round(H*k),c=LV.c||(LV.c=document.createElement('canvas'));c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);
  let q=null;try{const Q=detectQuads(c,1)[0];if(Q&&!(Q[0][0]<2&&Q[0][1]<2&&Q[2][0]>w-2&&Q[2][1]>h-2))q=Q}catch(e){}
@@ -1311,6 +1322,46 @@ const vh2=V.home;
 V.home=()=>{const q=$('#q').value.trim().toLowerCase();if(!q)return vh2();const base=vh2(),w=q.split(/\s+/).filter(Boolean),hit=(...v)=>{const s=v.join(' ').toLowerCase();return w.every(x=>s.includes(x))},li=(a,b,go)=>`<div class="card" data-a="srGo" data-id="${go}">${esc(a)}<div class="mu">${esc(b||'')}</div></div>`,o=[];
  clAll().forEach(x=>hit(x.title,x.items.map(i=>i.t).join(' '))&&o.push(li('✅ '+x.title,x.items.length+'','cl')));exAll().forEach(x=>hit(x.note,x.cat,x.date,x.amt)&&o.push(li('💰 '+x.amt+' '+cn(x.cat),x.date+' '+(x.note||''),'ex2')));udAll().forEach(x=>hit(x.who,x.note)&&o.push(li('🤝 '+x.who,x.amt+'','ud')));hbAll().forEach(x=>hit(x.name)&&o.push(li('🔁 '+x.name,'','hb')));
  return base+(o.length?`<h2>＋</h2>${o.join('')}`:'')};
+})();
+
+</script>
+<script>
+/* ===== v10: compact layout, pinned shortcuts, tool search ===== */
+(()=>{
+const X={fv_t:['My shortcuts','माझे शॉर्टकट'],fv_hint:['Tap ☆ on a tool to pin it here','साधनावर ☆ दाबून इथे पिन करा']};
+Object.keys(X).forEach(k=>{if(!T.en[k]){T.en[k]=X[k][0];T.mr[k]=X[k][1]}});
+const st=document.createElement('style');st.textContent=`
+.pro-tile{display:grid!important;grid-template-columns:38px 1fr;column-gap:10px;align-items:center;text-align:left!important;padding:10px 12px!important;position:relative}
+.pro-tile .ic{font-size:26px!important;grid-row:span 2;text-align:center}
+.pro-tile b{font-size:15px;line-height:1.25;padding-right:22px}
+.pro-tile .mu{font-size:11.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pro-tile .pin{position:absolute;top:4px;right:6px;border:0;background:none;font-size:16px;padding:2px 4px;color:var(--mu);cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--bd);font-size:14px;cursor:pointer;white-space:nowrap}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.statrow .si{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 2px;text-align:center;cursor:pointer}
+.statrow .si em{font-style:normal;font-size:16px;display:block}.statrow .si b{font-size:18px;color:var(--pr);display:block;line-height:1.2}.statrow .si span{font-size:10.5px;color:var(--mu);display:block;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+`;document.head.appendChild(st);
+const TLX=()=>window.__TL||[];
+/* shortcuts come from tool list defined in v9 block: re-declare minimal map */
+const ALL=[['spStart','📷','tl_scan'],['prStart','🖼️','tl_ph'],['zpStart','🗜️','tl_zip'],['pdStart','📄','tl_pdf'],['sgStart','✍','sg_t'],['ppStart','🪪','pp_t'],['rsStart','📉','rs_t'],['dxGo','📅','dx_t'],['mailGo','📧','tl_mail'],['qaStart','⚡','q_add'],['clGo','✅','cl_t'],['hbGo','🔁','hb_t'],['vcStart','👤','vc_t'],['exGo','💰','ex_t'],['udGo','🤝','ud_t'],['tjGo','📈','tj_t']];
+const favs=()=>{if(!S.set.favT)S.set.favT=['spStart','prStart','qaStart','clGo'];return S.set.favT};
+FA.tgFav=async id=>{let f=favs().slice();f=f.includes(id)?f.filter(z=>z!=id):[...f,id];S.set.favT=f;await save();render()};
+/* tools view: add pin stars + search filter */
+const vt=V.tools;
+V.tools=()=>{const q=($('#q').value||'').trim().toLowerCase();let h=vt();const f=favs();
+ h=h.replace(/<div class="card pro-tile" data-a="([A-Za-z]+)">/g,(m,id)=>`<div class="card pro-tile" data-a="${id}"><button class="pin" data-a="tgFav" data-id="${id}">${f.includes(id)?'★':'☆'}</button>`);
+ if(q){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.pro-tile').forEach(e=>{if(!e.textContent.toLowerCase().includes(q))e.remove()});d.querySelectorAll('.grid').forEach(g=>{if(!g.children.length){if(g.previousElementSibling&&g.previousElementSibling.tagName=='H3')g.previousElementSibling.remove();g.remove()}});h=d.innerHTML}return h};
+/* home: shortcuts chips + compact stats row */
+const vh=V.home;
+V.home=()=>{const q=$('#q').value.trim();let h=vh();if(q)return h;
+ h=h.split(`<div class="card" style="border-color:var(--wn)">💾 ${t('bkdue')}</div>`).join('');
+ const f=favs().map(id=>ALL.find(x=>x[0]==id)).filter(Boolean),chips=f.length?`<div class="chips">${f.map(x=>`<div class="chip" data-a="${x[0]}"><span>${x[1]}</span>${t(x[2])}</div>`).join('')}</div>`:`<div class="mu" style="margin:6px 0">${t('fv_hint')}</div>`;
+ /* replace the big 2-col stats grid with a compact row */
+ const i=h.indexOf('<div class="grid"><div class="card stat">');if(i>=0){const j=h.indexOf('</div></div></div>',i);const cnt=[[S.acc.length,'📧','accs','work'],[S.prj.filter(p=>!p.arch).length,'📁','projs','proj'],[S.tasks.filter(k=>!k.done).length,'✔','tasks','work'],[S.notes.length,'📝','notes','pad'],[S.fil.filter(x=>!x.del).length,'📄','nf','files']];
+  const row=`<div class="statrow">${cnt.map(c=>`<div class="si" data-a="srGo" data-id="${c[3]}"><em>${c[1]}</em><b>${c[0]}</b><span>${t(c[2])}</span></div>`).join('')}</div>`;
+  const re=/<div class="grid">(<div class="card stat"><em>[^<]*<\/em><b>[^<]*<\/b><span>[^<]*<\/span><\/div>){5}<\/div>/,mm=h.match(re);if(mm)h=h.replace(re,row)}
+ const qa=h.indexOf('<div class="card" data-a="qaStart"');return qa>=0?h.replace(/(<div class="card" data-a="qaStart"[\s\S]*?<\/div>)/,'$1'+chips):chips+h};
 })();
 
 </script>
