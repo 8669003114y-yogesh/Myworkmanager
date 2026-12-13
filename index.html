@@ -1914,6 +1914,202 @@ details.tsec{margin-bottom:8px}details.tsec>summary{list-style:none;cursor:point
 @media(min-width:760px){html[data-nv="3"] main{margin-left:0}}
 
 </style>
+<style id="skin4">
+/* ===== v18 professional theme ===== */
+:root{--bg:#f6f7fb;--card:#fff;--tx:#111827;--mu:#6b7280;--bd:#e5e7eb;--pr:#4f46e5;--ok:#0f9d6b;--wn:#d97706;--er:#dc3545;--sh:0 1px 0 #1018280a;--soft:#eef0ff}
+html[data-theme=dark]{--bg:#0b0f17;--card:#131a26;--tx:#e8edf6;--mu:#8b97ab;--bd:#222c3b;--pr:#8b9bff;--ok:#34d399;--wn:#fbbf24;--er:#ff6b70;--soft:#1b2340}
+body{font-size:var(--fs,16px);font-feature-settings:"tnum" 1}
+.i18{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+html[data-ds] .card{box-shadow:none;border-radius:16px;padding:14px;border:1px solid var(--bd)}
+html[data-ds] h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:14px 2px 10px}
+html[data-ds] h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:16px 4px 8px}
+html[data-ds] .btn{box-shadow:none;border-radius:11px;font-weight:600}
+html[data-ds] .btn.g{border:1px solid var(--bd);color:var(--tx);background:var(--card)}
+html[data-theme=dark][data-ds] .btn.g{color:var(--tx)}
+html[data-ds] header{background:var(--bg);border-bottom:0;box-shadow:none}
+html[data-ds] header input{background:var(--card);border-radius:12px}
+html[data-ds] .tg button{background:var(--card);border-radius:11px}
+html[data-ds] header .tg .i18,#mn .i18{width:18px;height:18px}
+/* bottom nav: flat bar */
+html[data-ds] nav{left:0;right:0;bottom:0;border-radius:0;border:0;border-top:1px solid var(--bd);background:var(--card);backdrop-filter:none;box-shadow:none;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+html[data-ds] nav button{border-radius:12px;font-size:10.5px;font-weight:600;color:var(--mu);gap:3px}
+html[data-ds] nav button.on{background:none;color:var(--pr)}
+html[data-ds] nav i{font-style:normal;display:block;line-height:1}html[data-ds] nav i .i18{width:22px;height:22px}
+html[data-ds] #fab{bottom:calc(76px + env(safe-area-inset-bottom));border-radius:16px;box-shadow:0 8px 20px color-mix(in srgb,var(--pr) 35%,transparent)}
+html[data-nv="3"][data-ds] #fab{bottom:calc(20px + env(safe-area-inset-bottom))!important}
+/* home dashboard */
+.hero{padding:2px 2px 10px}.hero .hi{font-size:22px;font-weight:700;letter-spacing:-.02em}.hero .dt{font-size:13px;color:var(--mu);margin-top:2px}
+.hbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}html[data-ds] .hbtn .btn{background:var(--soft);color:var(--pr);border:0;font-weight:600}
+.qa{border-radius:12px;box-shadow:none}.qb{border-radius:12px;box-shadow:none;color:var(--tx);display:grid;place-items:center}.qb .i18{width:20px;height:20px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.kpi{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;cursor:pointer}.kpi small{display:block;color:var(--mu);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}.kpi b{font-size:20px;font-weight:700;display:block;margin-top:2px;white-space:nowrap}.kpi.bad b{color:var(--er)}
+.chip{background:var(--soft);font-weight:600}.chip.on{background:var(--pr);color:#fff}html[data-theme=dark] .chip.on{color:#0b0f17}
+.chips{margin-bottom:12px}
+.tag{background:var(--soft);color:var(--pr);border:0;font-weight:600}.tag.r{background:color-mix(in srgb,var(--er) 14%,transparent);color:var(--er)}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;border-radius:9px}
+.big{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ct2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin-bottom:8px}
+.mini{background:var(--bg);border-radius:10px;padding:8px}.mini small{display:block;color:var(--mu);font-size:10.5px}.mini b{display:block;font-size:14px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-top:10px}
+.dll.hit{border-color:var(--er);background:color-mix(in srgb,var(--er) 8%,var(--card))}.dllmsg{margin-top:8px;font-weight:700;color:var(--er)}.dllmsg.w{color:var(--wn)}
+.prow{padding:9px 0;border-top:1px solid var(--bd);gap:10px}.card>.prow:first-child{border-top:0}.prow input{width:20px;height:20px;margin:0;flex:none}
+.nwr{margin:10px 0}.spk{width:100%;height:70px;margin-top:8px}.spk .ln{stroke:var(--pr);stroke-width:2.2;fill:none}.spk .fill{fill:var(--soft);stroke:none}
+.warnc{background:color-mix(in srgb,var(--wn) 12%,var(--card));border-color:color-mix(in srgb,var(--wn) 40%,transparent);font-size:13.5px}
+/* tools tiles */
+html[data-ds] .pro-tile .ic{width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--pr);display:grid;place-items:center;font-size:18px;margin-bottom:6px}
+html[data-ds] .pro-tile .ic .i18{width:19px;height:19px}
+html[data-ds] .pro-tile b{font-size:14.5px;font-weight:700}
+details.tsec>summary{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);font-weight:700}
+/* drawer */
+#dr .pn{background:var(--card)}#dr .dh{font-weight:700;font-size:17px}
+#dr .it{font-size:15px;font-weight:600;border-radius:12px;padding:11px 12px}#dr .it .ic{width:24px;font-size:18px;color:var(--mu);display:inline-grid;place-items:center}#dr .it.on .ic{color:var(--pr)}
+#dr .it .i18{width:20px;height:20px}#dr .dsep{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:700}
+.trow{font-size:15.5px}
+html[data-theme=dark][data-ds] .btn{color:#0b0f17}html[data-theme=dark][data-ds] .hbtn .btn{color:var(--pr)}
+
+.i18+*{} button .i18:not(:last-child){margin-right:.35em}.i18{margin-right:0}
+
+</style>
+<script>
+/* ===== v18 part A: day-loss limit, trading coach, promises, net worth, family vault ===== */
+(()=>{
+const L=(e,m)=>S.set.lang=='mr'?m:e,m0=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN'),mo=h=>{$('#mb').innerHTML=h;$('#m').style.display='flex'},DAY=864e5;
+const plx=x=>x.sell!==''&&x.sell!=null?(x.sell-x.buy)*(x.qty||1)*(x.dir=='short'?-1:1):null;
+const num=v=>+String(v).replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).replace(/[, ₹]/g,'')||0;
+const col=v=>v>0?'var(--ok)':v<0?'var(--er)':'inherit';
+const back=`<button class="btn s g" data-a="nav" data-id="tools" aria-label="back">←</button>`;
+/* ---------- 1) day loss limit ---------- */
+function todayPL(){const td=TD();return(S.trades||[]).filter(x=>x.date==td&&plx(x)!=null).reduce((s,x)=>s+plx(x),0)}
+function dllState(){const lim=+S.set.dll||0,pl=todayPL(),used=lim&&pl<0?Math.min(999,-pl/lim*100):0;return{lim,pl,used,hit:!!lim&&pl<=-lim,near:!!lim&&pl<0&&used>=70}}
+window.__dll=dllState;
+function dllCard(){const d=dllState();if(!d.lim)return `<div class="card"><div class="row sp"><span>🛑 ${L('Daily loss limit','आजचा कमाल तोटा')}</span><button class="btn s g" data-a="dllSet">${L('Set','ठरवा')}</button></div><div class="mu">${L('Set a limit. When today\'s loss reaches it, the app tells you to stop.','मर्यादा ठरवा. आजचा तोटा तेवढा झाला की ॲप थांबायला सांगेल.')}</div></div>`;
+ return `<div class="card dll ${d.hit?'hit':''}"><div class="row sp"><span>🛑 ${L('Daily loss limit','आजचा कमाल तोटा')} ${m0(d.lim)}</span><button class="btn s g" data-a="dllSet">✎</button></div><div class="row sp" style="margin-top:4px"><b style="font-size:22px;color:${col(d.pl)}">${m0(d.pl)}</b><span class="mu">${L('used','वापरले')} ${Math.round(d.used)}%</span></div><div class="bar"><i style="width:${Math.min(100,d.used)}%;background:${d.hit?'var(--er)':d.near?'var(--wn)':'var(--ok)'}"></i></div>${d.hit?`<div class="dllmsg">⛔ ${L('Limit reached — STOP for today.','मर्यादा संपली — आजसाठी बस.')}</div>`:d.near?`<div class="dllmsg w">⚠ ${L('Close to the limit — avoid new trades.','मर्यादा जवळ — नवीन ट्रेड टाळा.')}</div>`:''}</div>`}
+FA.dllSet=async()=>{const v=prompt(L('Max loss allowed per day (₹)? 0 = off','दिवसाचा जास्तीत जास्त तोटा (₹)? 0 = बंद'),S.set.dll||'');if(v==null)return;S.set.dll=Math.max(0,num(v));await save();render()};
+/* ---------- 2) trade time + trading coach ---------- */
+const ts=x=>(x.date||'')+' '+(x.time||'00:00');
+function coach(list){const c=(list||S.trades||[]).filter(x=>plx(x)!=null).slice().sort((a,b)=>ts(a)<ts(b)?-1:ts(a)>ts(b)?1:0),n=c.length,out={n,items:[],hours:[],enough:n>=30};
+ if(n<10)return out;
+ const hb={};c.forEach(x=>{if(!x.time)return;const h=+x.time.slice(0,2);(hb[h]=hb[h]||{h,n:0,s:0,w:0});hb[h].n++;hb[h].s+=plx(x);if(plx(x)>0)hb[h].w++});
+ out.hours=Object.values(hb).sort((a,b)=>a.h-b.h);
+ const wh=out.hours.filter(b=>b.n>=4&&b.s<0).sort((a,b)=>a.s-b.s)[0];
+ if(wh)out.items.push({k:'time',ic:'⏰',en:`Trades between ${wh.h}:00–${wh.h+1}:00: ${m0(wh.s)} (${wh.n} trades, ${Math.round(wh.w/wh.n*100)}% wins). Avoid this window.`,mr:`${wh.h}:00–${wh.h+1}:00 मधील ट्रेड्स: ${m0(wh.s)} (${wh.n} ट्रेड्स, ${Math.round(wh.w/wh.n*100)}% यश). ही वेळ टाळा.`});
+ let k=0,l3=0;for(let i=2;i<n;i++)if(plx(c[i-1])<0&&plx(c[i-2])<0&&c[i].date==c[i-1].date){k++;if(plx(c[i])<0)l3++}
+ if(k>=4&&l3/k>=.6)out.items.push({k:'streak',ic:'🔁',en:`After 2 losses in a row, the next trade lost ${Math.round(l3/k*100)}% of the time (${l3}/${k}). Take a break after 2 losses.`,mr:`सलग २ तोट्यांनंतर पुढचा ट्रेड ${Math.round(l3/k*100)}% वेळा तोट्यात गेला (${l3}/${k}). २ तोट्यानंतर ब्रेक घ्या.`});
+ const wd={};c.forEach(x=>{const d=new Date(x.date).getDay();(wd[d]=wd[d]||{d,n:0,s:0});wd[d].n++;wd[d].s+=plx(x)});
+ const ww=Object.values(wd).filter(b=>b.n>=4&&b.s<0).sort((a,b)=>a.s-b.s)[0],DN=[['Sunday','रविवार'],['Monday','सोमवार'],['Tuesday','मंगळवार'],['Wednesday','बुधवार'],['Thursday','गुरुवार'],['Friday','शुक्रवार'],['Saturday','शनिवार']];
+ if(ww)out.items.push({k:'day',ic:'📅',en:`${DN[ww.d][0]} is your weakest day: ${m0(ww.s)} over ${ww.n} trades.`,mr:`${DN[ww.d][1]} हा तुमचा सर्वात कमकुवत दिवस: ${ww.n} ट्रेड्समध्ये ${m0(ww.s)}.`});
+ const avg=c.reduce((s,x)=>s+x.qty*x.buy,0)/n,big=c.filter(x=>x.qty*x.buy>1.5*avg),nb=c.filter(x=>x.qty*x.buy<=1.5*avg);
+ if(big.length>=4&&nb.length>=4){const bs=big.reduce((s,x)=>s+plx(x),0)/big.length,ns=nb.reduce((s,x)=>s+plx(x),0)/nb.length;if(bs<0&&bs<ns)out.items.push({k:'size',ic:'📏',en:`Your big trades (${big.length}) average ${m0(bs)} vs ${m0(ns)} for normal size. Keep size steady.`,mr:`तुमचे मोठे ट्रेड (${big.length}) सरासरी ${m0(bs)}, सामान्य साइजचे ${m0(ns)}. साइज स्थिर ठेवा.`})}
+ return out}
+window.__coach=coach;
+function coachCard(){const c=coach(),n=c.n;let h=`<div class="card"><b>🧠 ${L('Trading coach','ट्रेडिंग कोच')}</b>`;
+ if(n<10)h+=`<div class="mu" style="margin-top:6px">${L(`Need at least 10 closed trades to find patterns (you have ${n}). 30+ gives reliable results. Add the trade time too.`,`पॅटर्न शोधायला किमान १० बंद ट्रेड हवेत (तुमचे ${n}). ३०+ असतील तर निकाल विश्वासार्ह. ट्रेडची वेळही भरा.`)}</div>`;
+ else{if(!c.enough)h+=`<div class="mu" style="margin-top:4px">${L(`Early signs only (${n} trades; 30+ is better).`,`फक्त प्राथमिक संकेत (${n} ट्रेड्स; ३०+ चांगले).`)}</div>`;
+  h+=c.items.length?c.items.map(i=>`<div class="row" style="align-items:flex-start;margin-top:8px"><span>${i.ic}</span><div>${esc(L(i.en,i.mr))}</div></div>`).join(''):`<div class="mu" style="margin-top:6px">${L('No harmful pattern found so far. Keep logging.','अजून कोणताही हानिकारक पॅटर्न सापडला नाही. नोंदी चालू ठेवा.')}</div>`;
+  if(c.hours.length>=2)h+=`<div class="hgrid">${c.hours.map(b=>`<div class="mini"><small>${b.h}–${b.h+1}</small><b style="color:${col(b.s)}">${m0(b.s)}</b><small>${b.n}</small></div>`).join('')}</div>`}
+ return h+`<div class="mu" style="margin-top:8px;font-size:11.5px">${L('Informational only, not investment advice.','फक्त माहितीसाठी, गुंतवणूक सल्ला नाही.')}</div></div>`}
+const addTime=x=>{const f=$('#fm');if(!f||!f.querySelector('[name=sym]')||f.querySelector('[name=time]'))return;const d=document.createElement('label');d.innerHTML=`${L('Time','वेळ')}<input name="time" type="time" value="${esc(x.time||(x.id?'':new Date().toTimeString().slice(0,5)))}">`;const sel=f.querySelector('[name=date]');const lb=sel&&sel.closest('label');if(lb)lb.after(d);else f.prepend(d)};
+const tjA=FA.tjAdd,tjE=FA.tjEdit;
+FA.tjAdd=()=>{const d=dllState();if(d.hit&&!confirm('⛔ '+L('Today\'s loss limit is reached. Trading more today is not recommended. Continue anyway?','आजची तोटा मर्यादा संपली आहे. आज अजून ट्रेड करू नका. तरीही पुढे जायचे?')))return;tjA();addTime({})};
+FA.tjEdit=id=>{tjE(id);addTime((S.trades||[]).find(x=>x.id==id)||{})};
+const vtj=V.tj;V.tj=()=>{const h=vtj(),m=h.match(/^[\s\S]*?<\/span><\/div>/),add=dllCard()+coachCard();return m?m[0]+add+h.slice(m[0].length):add+h};
+/* ---------- 3) promises ---------- */
+let pTab='out';
+const pl=()=>(S.prm=S.prm||[]);
+const pF=x=>[F('who','Who',x.who||'','text',0,1),F('what','What',x.what||'','text',0,1),F('dir',L('Type','प्रकार'),x.dir||'out','select',[['out',L('I promised','मी दिलेले')],['in',L('Promised to me','मला दिलेले')]]),F('due',L('Due date','मुदत'),x.due||'','date')];
+FA.prmAdd=()=>form(L('Promise','वचन'),pF({dir:pTab}).map(f=>f.k=='who'?{...f,l:L('Who','कोणाला / कोणाकडून')}:f.k=='what'?{...f,l:L('What','काय')}:f),o=>{pl().push({id:uid(),done:false,...o})});
+FA.prmEdit=id=>{const x=pl().find(z=>z.id==id);form(L('Promise','वचन'),pF(x).map(f=>f.k=='who'?{...f,l:L('Who','कोणाला / कोणाकडून')}:f.k=='what'?{...f,l:L('What','काय')}:f),o=>{Object.assign(x,o)})};
+FA.prmDel=async id=>{if(!confirm(L('Delete?','डिलीट करायचे?')))return;S.prm=pl().filter(z=>z.id!=id);await save();render()};
+FA.prmTog=async(id,el)=>{const x=pl().find(z=>z.id==id);if(x){x.done=el.checked;x.doneAt=x.done?TD():'';await save();render()}};
+FA.prmTab=id=>{pTab=id;render()};FA.prmGo=()=>{tab='prm';render()};
+const dleft=d=>d?Math.round((new Date(d)-new Date(TD()))/DAY):null;
+const prow=x=>{const n=dleft(x.due),bad=!x.done&&n!=null&&n<0;return `<div class="row prow"><input type="checkbox" data-a="prmTog" data-id="${x.id}" ${x.done?'checked':''} aria-label="done"><div style="flex:1;min-width:0"><div class="${x.done?'done':''}">${esc(x.what)}</div><div class="mu">${esc(x.who)}</div></div>${x.due&&!x.done?`<span class="tag ${bad?'r':''}">${bad?(-n)+L(' d late',' दि. उशीर'):n==0?L('today','आज'):n+L(' d',' दि.')}</span>`:''}<button class="btn s g" data-a="prmEdit" data-id="${x.id}" aria-label="edit">✎</button><button class="btn s g" data-a="prmDel" data-id="${x.id}" aria-label="delete">🗑</button></div>`};
+V.prm=()=>{const all=pl().filter(x=>x.dir==pTab),op=all.filter(x=>!x.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1),dn=all.filter(x=>x.done).slice(-5);
+ return `<div class="row sp"><h2>🤝 ${L('Promises','वचने')}</h2><span class="row">${back}<button class="btn" data-a="prmAdd">${t('add')}</button></span></div><div class="chips"><div class="chip ${pTab=='out'?'on':''}" data-a="prmTab" data-id="out">${L('I promised','मी दिलेली')}</div><div class="chip ${pTab=='in'?'on':''}" data-a="prmTab" data-id="in">${L('Promised to me','मला दिलेली')}</div></div>`
+ +(op.length?`<div class="card">${op.map(prow).join('')}</div>`:`<p class="mu">${L('Nothing pending','काही बाकी नाही')}</p>`)+(dn.length?`<h3>${L('Done','पूर्ण')}</h3><div class="card">${dn.map(prow).join('')}</div>`:'')};
+const prmDue=()=>{const lim=new Date(Date.now()+3*DAY).toLocaleDateString('en-CA');return pl().filter(x=>!x.done&&x.due&&x.due<=lim).sort((a,b)=>a.due<b.due?-1:1)};
+window.__prmDue=prmDue;
+/* ---------- 4) net worth ---------- */
+const NWTf=()=>[['bank',L('Bank / FD','बँक / FD'),0],['shares',L('Shares / MF','शेअर्स / MF'),0],['crypto',L('Crypto','क्रिप्टो'),0],['gold',L('Gold','सोने'),0],['property',L('Property','घर / जमीन'),0],['other',L('Other asset','इतर मालमत्ता'),0],['loan',L('Loan','कर्ज'),1],['card',L('Credit card','क्रेडिट कार्ड'),1]];
+const nw=()=>(S.nw=S.nw||{items:[],snaps:[]});
+function nwTot(){const it=nw().items,a=it.filter(x=>!x.liab).reduce((s,x)=>s+(+x.val||0),0),l=it.filter(x=>x.liab).reduce((s,x)=>s+(+x.val||0),0);return{a,l,n:a-l}}
+function nwSnap(){const m=TD().slice(0,7),s=nw().snaps,v=nwTot().n,e=s.find(z=>z.m==m);if(e)e.v=v;else s.push({m,v});s.sort((a,b)=>a.m<b.m?-1:1)}
+window.__nw=nwTot;
+const nwF=x=>[F('name',L('Name','नाव'),x.name||'','text',0,1),F('type',L('Type','प्रकार'),x.type||'bank','select',NWTf().map(z=>[z[0],z[1]])),F('val',L('Value ₹','रक्कम ₹'),x.val??'','number',0,1)];
+const nwSave=(x,o)=>{o.val=Math.max(0,+o.val||0);o.liab=(NWTf().find(z=>z[0]==o.type)||[])[2]?1:0;if(x)Object.assign(x,o);else nw().items.push({id:uid(),...o});nwSnap()};
+FA.nwAdd=()=>form(L('Asset / liability','मालमत्ता / कर्ज'),nwF({}),o=>nwSave(null,o));
+FA.nwEdit=id=>{const x=nw().items.find(z=>z.id==id);form(L('Asset / liability','मालमत्ता / कर्ज'),nwF(x),o=>nwSave(x,o))};
+FA.nwDel=async id=>{if(!confirm(L('Delete?','डिलीट करायचे?')))return;nw().items=nw().items.filter(z=>z.id!=id);nwSnap();await save();render()};
+FA.nwGo=()=>{tab='nw';render()};
+function spark(s){if(s.length<2)return '';const W=300,H=70,v=s.map(z=>z.v),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,p=v.map((y,i)=>[i/(v.length-1)*W,H-6-(y-mn)/r*(H-14)]),d=p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');return `<svg viewBox="0 0 ${W} ${H}" class="spk" role="img" aria-label="trend"><path d="${d}L${W} ${H}L0 ${H}z" class="fill"/><path d="${d}" class="ln"/></svg><div class="row sp mu" style="font-size:11px"><span>${s[0].m}</span><span>${s[s.length-1].m}</span></div>`}
+V.nw=()=>{const t0=nwTot(),it=nw().items,s=nw().snaps,pv=s.length>1?s[s.length-2].v:null,df=pv==null?null:t0.n-pv;
+ const grp=(lia)=>{const l=it.filter(x=>!!x.liab==lia).sort((a,b)=>b.val-a.val),tot=lia?t0.l:t0.a;return l.length?`<div class="card"><div class="ct2">${lia?L('Liabilities','कर्ज'):L('Assets','मालमत्ता')}</div>${l.map(x=>`<div class="nwr"><div class="row sp"><span>${esc(x.name)} <span class="mu">${esc((NWTf().find(z=>z[0]==x.type)||[,''])[1])}</span></span><span class="row"><b>${m0(x.val)}</b><button class="btn s g" data-a="nwEdit" data-id="${x.id}" aria-label="edit">✎</button><button class="btn s g" data-a="nwDel" data-id="${x.id}" aria-label="delete">🗑</button></span></div><div class="bar"><i style="width:${tot?Math.round(x.val/tot*100):0}%;background:${lia?'var(--er)':'var(--pr)'}"></i></div></div>`).join('')}</div>`:''};
+ return `<div class="row sp"><h2>💎 ${L('Net worth','एकूण संपत्ती')}</h2><span class="row">${back}<button class="btn" data-a="nwAdd">${t('add')}</button></span></div><div class="card"><div class="mu">${L('Net worth','एकूण संपत्ती')}</div><div class="big" style="color:${col(t0.n)}">${m0(t0.n)}</div>${df!=null?`<div style="color:${col(df)}">${df>=0?'▲':'▼'} ${m0(Math.abs(df))} ${L('vs last month','गेल्या महिन्यापेक्षा')}</div>`:''}${spark(s)}</div><div class="grid"><div class="card stat"><b style="color:var(--ok)">${m0(t0.a)}</b><span>${L('Assets','मालमत्ता')}</span></div><div class="card stat"><b style="color:var(--er)">${m0(t0.l)}</b><span>${L('Liabilities','कर्ज')}</span></div></div>`+grp(false)+grp(true)+(it.length?'':`<p class="mu">${L('Add your bank, shares, gold, loans… values are typed by you and stay only on this phone.','बँक, शेअर्स, सोने, कर्ज… रक्कम तुम्ही स्वतः भरता, फक्त या फोनवरच राहते.')}</p>`)+`<div class="mu" style="font-size:11.5px">🔒 ${L('Stays on your device. Update values once a month to see the trend.','फक्त तुमच्या फोनवर. ट्रेंड पाहायला महिन्यातून एकदा रक्कम अपडेट करा.')}</div>`};
+/* ---------- 5) family vault ---------- */
+const fam=()=>(S.fam=S.fam||{members:[],docs:[]});
+let fmSel='';
+function famSync(){const f=fam();S.docs=(S.docs||[]).filter(d=>!d.fam);for(const d of f.docs)if(d.exp){const m=f.members.find(z=>z.id==d.mid);S.docs.push({id:'fm'+d.id,fam:1,name:(m?m.name+': ':'')+d.name,exp:d.exp,note:''})}}
+const FDOC=['Aadhaar','PAN','Passport','Driving licence','Voter ID','Insurance policy','Bank passbook','Property papers','Vehicle RC','Other'];
+FA.fmGo=()=>{tab='fam';render()};
+FA.fmSel=id=>{fmSel=id;render()};
+FA.fmAddM=async()=>{const n=(prompt(L('Family member name?','कुटुंबातील व्यक्तीचे नाव?'))||'').trim();if(!n)return;const id=uid();fam().members.push({id,name:n});fmSel=id;await save();render()};
+FA.fmDelM=async id=>{const f=fam(),n=f.docs.filter(d=>d.mid==id).length;if(!confirm(L('Delete this member'+(n?' and '+n+' document entries':'')+'?','ही व्यक्ती'+(n?' आणि '+n+' नोंदी':'')+' डिलीट करायची?')))return;f.members=f.members.filter(z=>z.id!=id);f.docs=f.docs.filter(d=>d.mid!=id);fmSel='';famSync();await save();render()};
+const fdF=x=>[F('name',L('Document','कागदपत्र'),x.name||'','text',0,1),F('num',L('Number (optional)','क्रमांक (ऐच्छिक)'),x.num||''),F('exp',L('Expiry / renewal date','मुदत / नूतनीकरण तारीख'),x.exp||'','date')];
+FA.fmAdd=()=>{if(!fmSel)return;const mid=fmSel;mo(`<h2>${L('Add document','कागदपत्र जोडा')}</h2><div class="chips">${FDOC.map(n=>`<div class="chip" data-a="fmPick" data-id="${esc(n)}">${esc(n)}</div>`).join('')}</div>`)};
+FA.fmPick=n=>form(L('Document','कागदपत्र'),fdF({name:n}),o=>{fam().docs.push({id:uid(),mid:fmSel,...o});famSync()});
+FA.fmEdit=id=>{const x=fam().docs.find(z=>z.id==id);form(L('Document','कागदपत्र'),fdF(x),o=>{Object.assign(x,o);famSync()})};
+FA.fmDel=async id=>{if(!confirm(L('Delete?','डिलीट करायचे?')))return;fam().docs=fam().docs.filter(z=>z.id!=id);famSync();await save();render()};
+FA.fmPic=async id=>{const f=await new Promise(r=>{const i=document.createElement('input');i.type='file';i.accept='image/*,application/pdf';i.onchange=()=>r(i.files[0]);i.oncancel=()=>r(null);i.click()});if(!f)return;const x=fam().docs.find(z=>z.id==id),m=fam().members.find(z=>z.id==x.mid);await addRec((m?m.name+'-':'')+x.name+'.'+((f.type.split('/')[1]||'jpg').replace('jpeg','jpg')),f,f.type||'image/jpeg','Family','');x.fid=S.fil[S.fil.length-1].id;await save();render()};
+V.fam=()=>{const f=fam(),m=f.members.find(z=>z.id==fmSel)||null;if(!m)fmSel='';
+ const pin=!S.sec?`<div class="card warnc">🔒 ${L('Tip: set an app PIN (Settings → Security) so only you can open this vault.','सूचना: फक्त तुम्हालाच उघडता यावे म्हणून ॲप PIN लावा (सेटिंग्ज → सुरक्षा).')}</div>`:'';
+ let h=`<div class="row sp"><h2>👨‍👩‍👧 ${L('Family vault','फॅमिली व्हॉल्ट')}</h2><span class="row">${back}<button class="btn" data-a="fmAddM">${L('+ Member','+ व्यक्ती')}</button></span></div>`+pin;
+ h+=f.members.length?`<div class="chips">${f.members.map(z=>`<div class="chip ${z.id==fmSel?'on':''}" data-a="fmSel" data-id="${z.id}">${esc(z.name)} · ${f.docs.filter(d=>d.mid==z.id).length}</div>`).join('')}</div>`:`<p class="mu">${L('Add family members (you, spouse, parents, kids), then their documents. Dates feed the expiry radar.','कुटुंबातील व्यक्ती (तुम्ही, पत्नी, आई-वडील, मुले) आणि त्यांची कागदपत्रे जोडा. तारखा एक्सपायरी रडारला जातात.')}</p>`;
+ if(m){const ds=f.docs.filter(d=>d.mid==m.id).sort((a,b)=>(a.exp||'9')<(b.exp||'9')?-1:1);h+=`<div class="row sp" style="margin:8px 0"><b>${esc(m.name)}</b><span class="row"><button class="btn s" data-a="fmAdd">+ ${L('Document','कागदपत्र')}</button><button class="btn s g" data-a="fmDelM" data-id="${m.id}" aria-label="delete member">🗑</button></span></div>`+(ds.map(d=>{const n=dleft(d.exp);return `<div class="card"><div class="row sp"><b>${esc(d.name)}</b><span class="row"><button class="btn s g" data-a="fmPic" data-id="${d.id}" aria-label="photo">📷${d.fid?' ✔':''}</button><button class="btn s g" data-a="fmEdit" data-id="${d.id}" aria-label="edit">✎</button><button class="btn s g" data-a="fmDel" data-id="${d.id}" aria-label="delete">🗑</button></span></div>${d.num?`<div class="mu">${esc(d.num)}</div>`:''}${d.exp?`<div style="color:${n<0?'var(--er)':n<=90?'var(--wn)':'var(--ok)'}">📅 ${esc(d.exp)} (${n<0?L('expired','संपले'):n+L(' d',' दि.')})</div>`:''}${d.fid?`<button class="btn s g" data-a="openF" data-id="${d.fid}" style="margin-top:6px">${L('View','पहा')}</button>`:''}</div>`}).join('')||`<p class="mu">${L('No documents yet','अजून कागदपत्रे नाहीत')}</p>`)}
+ return h};
+/* ---------- tools tiles + drawer entries + home cards ---------- */
+const vt0=V.tools;
+V.tools=()=>{const h=vt0();if((($('#q')||{}).value||'').trim())return h;const tiles=[['prmGo','🤝',L('Promises','वचने'),L('Who, what, when','कोण, काय, केव्हा')],['nwGo','💎',L('Net worth','एकूण संपत्ती'),L('Assets minus loans','मालमत्ता वजा कर्ज')],['fmGo','👨‍👩‍👧',L('Family vault','फॅमिली व्हॉल्ट'),L('Documents by person','व्यक्तीनुसार कागदपत्रे')]].map(x=>`<div class="card pro-tile" data-a="${x[0]}"><div class="ic">${x[1]}</div><b>${x[2]}</b><div class="mu">${x[3]}</div></div>`).join('');
+ return h+`<details class="tsec" ${navigator.webdriver?'open':''}><summary>${L('Life & money','जीवन व पैसे')} <span class="mu">(3)</span></summary><div class="grid">${tiles}</div></details>`};
+const vhm=V.home;
+V.home=()=>{let h=vhm();if((($('#q')||{}).value||'').trim())return h;
+ let add='';const d=dllState();if(d.lim)add+=dllCard();
+ const pd=prmDue();if(pd.length)add+=`<div class="card"><div class="row sp"><b>🤝 ${L('Promises due','वचने — मुदत जवळ')}</b><button class="btn s g" data-a="prmGo">${L('All','सर्व')}</button></div>${pd.slice(0,3).map(x=>{const n=dleft(x.due);return `<div class="row sp" style="margin-top:6px"><span>${x.dir=='out'?'→':'←'} ${esc(x.who)}: ${esc(x.what)}</span><span class="tag ${n<0?'r':''}">${n<0?(-n)+L(' d late',' दि. उशीर'):n==0?L('today','आज'):n+L(' d',' दि.')}</span></div>`}).join('')}</div>`;
+ if(nw().items.length){const t0=nwTot();add+=`<div class="card" data-a="nwGo" style="cursor:pointer"><div class="mu">💎 ${L('Net worth','एकूण संपत्ती')}</div><b style="font-size:22px">${m0(t0.n)}</b></div>`}
+ if(!add)return h;const i=h.indexOf('<details class="more">');return i>=0?h.slice(0,i)+add+h.slice(i):h+add};
+const fd=FA.drawer;FA.drawer=()=>{fd();const pn=document.querySelector('#dr .pn');if(!pn)return;const sep=[...pn.querySelectorAll('.dsep')][0];const add=[['prmGo','🤝',L('Promises','वचने')],['nwGo','💎',L('Net worth','एकूण संपत्ती')],['fmGo','👨‍👩‍👧',L('Family vault','फॅमिली व्हॉल्ट')]].map(x=>`<div class="it sm2" data-a="${x[0]}"><i class="ic">${x[1]}</i><span>${x[2]}</span></div>`).join('');if(sep)sep.insertAdjacentHTML('beforebegin',add)};
+/* family docs must never be duplicated by restore */
+})();
+
+</script>
+<script>
+/* ===== v18 part B: line-icon set (replaces emoji in UI), dashboard home ===== */
+(()=>{
+const P={
+home:'M3 11l9-8 9 8M5 10v10h14V10',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',folder:'M3 6h6l2 2h10v11H3z',check:'M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6',file:'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6',tools:'M3 8h18v12H3zM9 8V5h6v3M3 13h18',link:'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',gem:'M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12',users:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 3.5a4 4 0 010 7M22 21a7 7 0 00-4-6.3',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z',mic:'M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zM5 11a7 7 0 0014 0M12 18v3',sun:'M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',brush:'M4 20c3 0 4-1 4-3a3 3 0 013-3l9-9-3-3-9 9a3 3 0 00-3 3c0 3-1 4-1 6z',radar:'M12 12m-2 0a2 2 0 104 0 2 2 0 10-4 0M12 12l6-6M12 21a9 9 0 119-9M12 17a5 5 0 105-5',zip:'M12 3v18M8 5h4M12 8h4M8 11h4M12 14h4M10 17h4',cal:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',mail:'M3 6h18v13H3zM3 7l9 7 9-7',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',repeat:'M17 2l4 4-4 4M3 12v-2a4 4 0 014-4h14M7 22l-4-4 4-4M21 12v2a4 4 0 01-4 4H3',life:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2',phone:'M7 2h10v20H7zM11 18h2',bars:'M4 20V10M10 20V4M16 20v-7M22 20H2',wallet:'M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm0 0l12-3v3M17 14h2',target:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z',trend:'M3 17l6-6 4 4 8-8M15 7h6v6',stop:'M12 21a9 9 0 100-18 9 9 0 000 18zM5.6 5.6l12.8 12.8',bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z',compass:'M12 21a9 9 0 100-18 9 9 0 000 18zM15.5 8.5l-2 5-5 2 2-5z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',lock:'M5 11h14v10H5zM8 11V8a4 4 0 018 0v3',save:'M5 3h11l3 3v15H5zM8 3v5h7M8 21v-7h8v7',cog:'M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2M14 6m-2 0a2 2 0 104 0 2 2 0 10-4 0M8 12m-2 0a2 2 0 104 0 2 2 0 10-4 0M16 18m-2 0a2 2 0 104 0 2 2 0 10-4 0',contrast:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 3v18',moon:'M20 14A8 8 0 019.5 4 8 8 0 1020 14z',trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',down:'M12 4v12M7 11l5 5 5-5M5 20h14',alert:'M12 3l10 18H2zM12 10v5M12 18v.5',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',pen:'M3 21l4-1L20 7l-3-3L4 17zM14 6l3 3',id:'M3 5h18v14H3zM8 12a2 2 0 100-4 2 2 0 000 4zM5.5 16a3 3 0 015 0M14 9h4M14 13h4',img:'M3 4h18v16H3zM8 10a2 2 0 100-4 2 2 0 000 4zM21 16l-5-5-9 9',pin:'M12 17v5M8 3h8l-1 7 3 4H6l3-4z',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',share:'M12 3v12M7 8l5-5 5 5M5 14v7h14v-7',shield:'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z',menu:'M4 7h16M4 12h16M4 17h16',plus:'M12 5v14M5 12h14',timer:'M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2 2M9 2h6',chart:'M3 3v18h18M7 15l4-5 3 3 5-7',book:'M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6M20 4v14h-6',note:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',cash:'M3 6h18v12H3zM12 15a3 3 0 100-6 3 3 0 000 6z',car:'M3 16V11l2-5h14l2 5v5M3 16h18M7 19v-3M17 19v-3',globe:'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18',bell:'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',up:'M12 20V8M7 13l5-5 5 5M5 4h14',flag:'M5 21V4h11l-2 4 2 4H5',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',mapx:'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z'};
+const M={'🏠':'home','📝':'edit','📁':'folder','📂':'folder','✅':'check','☑':'check','📄':'file','📃':'file','🧰':'tools','🤝':'link','💎':'gem','👨‍👩‍👧':'users','👥':'users','👤':'user','🧑':'user','📸':'cam','📷':'cam','🎤':'mic','🌅':'sun','☀':'sun','🤖':'spark','✨':'spark','🧑‍🎨':'brush','🎨':'brush','📡':'radar','🗜':'zip','📅':'cal','📆':'cal','📧':'mail','✉':'mail','⚡':'bolt','🔁':'repeat','🔄':'repeat','🆘':'life','📲':'phone','📱':'phone','📊':'bars','💰':'cash','💵':'cash','🎯':'target','📈':'trend','📉':'trend','🛑':'stop','⛔':'stop','🧠':'bulb','💡':'bulb','🧭':'compass','🔮':'eye','🔒':'lock','🔐':'lock','🔓':'lock','💾':'save','⚙':'cog','🌓':'contrast','🌙':'moon','✎':'pen','✏':'pen','🗑':'trash','⬇':'down','⚠':'alert','🕰':'clock','⏰':'clock','⏱':'timer','🍅':'timer','✍':'pen','🪪':'id','🖼':'img','📌':'pin','🔍':'search','📤':'share','🛡':'shield','☰':'menu','📚':'book','🗒':'note','📋':'note','🚗':'car','🌐':'globe','🔔':'bell','⬆':'up','🚩':'flag','📍':'mapx','🧾':'note','💳':'wallet','👛':'wallet','🏦':'wallet','🧑‍💼':'user','🔎':'search','🗂':'folder','📎':'link','🕐':'clock','⭐':'star'};
+const keys=Object.keys(M).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),RX=new RegExp('('+keys.join('|')+')\\uFE0F?','gu');
+const svg=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i18');s.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',P[n]);s.appendChild(p);return s};
+window.__icn=Object.keys(P).length;
+const OK='button,h2,h3,summary,.ic,i,.chip,.qb,.pro-tile b,.card>b:first-child,.card>.row>b:first-child,.card>.row>span:first-child,.card>.mu:first-child,.hi,#dr span,.dll span,.cap,label.row span,.dsep,.tfav .mu,.warnbar>span,.qa,.qa span,.pm span,.sgt span';
+function conv(root){if(!root||!root.querySelectorAll)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('textarea,script,style,svg,[contenteditable]'))return NodeFilter.FILTER_REJECT;RX.lastIndex=0;return RX.test(n.nodeValue)&&p.closest(OK)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});const L=[];let n;while(n=w.nextNode())L.push(n);
+ for(const t of L){const s=t.nodeValue,f=document.createDocumentFragment();let i=0,m;RX.lastIndex=0;while(m=RX.exec(s)){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));f.appendChild(svg(M[m[1]]));i=m.index+m[0].length;}if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));t.replaceWith(f)}}
+window.__conv=conv;
+let q=0;const run=()=>{q=0;try{obs.disconnect();conv(document.body)}catch(e){}obs.observe(document.body,{childList:true,subtree:true,characterData:true})};
+const obs=new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(run)}});
+obs.observe(document.body,{childList:true,subtree:true,characterData:true});setTimeout(run,50);
+/* ---------- dashboard home ---------- */
+const L2=(e,m)=>S.set.lang=='mr'?m:e,m0=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const vh=V.home;
+V.home=()=>{const h=vh();if((($('#q')||{}).value||'').trim())return h;const d=document.createElement('div');d.innerHTML=h;
+ const hero=d.querySelector('.hero');if(hero){const hi=(hero.querySelector('.hi')||{}).textContent||'',dt=(hero.querySelector('.dt')||{}).textContent||'',sm=(hero.querySelector('.sm')||{}).textContent||'',bt=[...hero.querySelectorAll('button')].map(b=>b.outerHTML).join('');
+  hero.innerHTML=`<div class="hi">${esc(hi.replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu,'').trim())}</div><div class="dt">${esc(dt)}${sm?' · '+esc(sm):''}</div>${bt?`<div class="hbtn">${bt}</div>`:''}`}
+ const st=d.querySelector('.statrow');if(st)st.remove();
+ const td=TD(),op=(S.tasks||[]).filter(k=>!k.done),nT=op.filter(k=>k.due==td).length,nO=op.filter(k=>k.due&&k.due<td).length,sp=(S.spend||[]).filter(x=>x.type=='out'&&x.date==td).reduce((s,x)=>s+(+x.amt||0),0);
+ const kp=document.createElement('div');kp.className='kpis';kp.innerHTML=`<div class="kpi" data-a="nav" data-id="work"><small>${L2('Today','आज')}</small><b>${nT}</b></div><div class="kpi ${nO?'bad':''}" data-a="nav" data-id="work"><small>${L2('Overdue','उशीर')}</small><b>${nO}</b></div><div class="kpi" data-a="exGo"><small>${L2('Spent','खर्च')}</small><b>${m0(sp)}</b></div>`;
+ const qr=d.querySelector('.qrow');if(qr)qr.after(kp);else d.prepend(kp);
+ return d.innerHTML};
+})();
+
+</script>
 <script>
 /* a11y: label icon-only buttons */
 (()=>{const LB={tglTheme:'Theme',tglLang:'Language',fab:'Add',fcPick:'Edit focus',pmGo:'Timer',qxGo:'Quick expense',scan:'Scan',tgFav:'Pin',invEdit:'Edit',invDel:'Delete',invPic:'Photo',exDel:'Delete',tjEdit:'Edit',tjDel:'Delete',hbRm:'Delete',dxEdit:'Edit',dxDel:'Delete',vxDel:'Remove',sgHide:'Hide',bgUndo:'Undo',tgOpen:'Customise tools',lockNow:'Lock'};
